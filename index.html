@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prijzen</title>
-<meta name="claude:search" content="Offertearchief voor een bouwbedrijf: bewaar pdf-offertes en catalogi van leveranciers en onderaannemers, zoek ook in de tekst van de pdf, beheer klanten met categorie, logo en beoordeling, en vergelijk projecten. Donkere zijbalk met Home, Klanten, Prijzen, Projecten en Catalogus.">
+<meta name="claude:search" content="Offertearchief voor een bouwbedrijf: bewaar pdf- en Excel-offertes en catalogi van leveranciers en onderaannemers, zoek ook in de tekst van de pdf, beheer klanten met categorie, logo en beoordeling, en vergelijk projecten. Donkere zijbalk met Home, Klanten, Prijzen, Projecten en Catalogus.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%230f5c8c%22/%3E%3Cpath%20d=%22M32%2014%2049%2026v26a3%203%200%200%201-3%203H18a3%203%200%200%201-3-3V26z%22%20fill=%22%23fff%22/%3E%3Crect%20x=%2221%22%20y=%2234%22%20width=%2222%22%20height=%224.5%22%20rx=%222.25%22%20fill=%22%230f5c8c%22/%3E%3Crect%20x=%2221%22%20y=%2243%22%20width=%2214%22%20height=%224.5%22%20rx=%222.25%22%20fill=%22%230f5c8c%22/%3E%3Cpath%20d=%22M9%2028%2032%209l23%2019%22%20fill=%22none%22%20stroke=%22%23f5b52e%22%20stroke-width=%226%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -333,6 +333,7 @@ button.sech[aria-expanded=false] .chv{transform:rotate(-90deg)}
 #wrap td.dt{color:var(--mute);font-variant-numeric:tabular-nums}
 #wrap td strong{font-weight:600}
 #wrap td .note{margin-top:2px;font-size:12.5px}
+.ftype{display:inline-block;margin-left:7px;font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#1d7a46;background:color-mix(in srgb,#1d7a46 12%,transparent);border-radius:4px;padding:2px 6px;vertical-align:middle}
 #wrap td.act{text-align:right;width:1%}
 #wrap td.act button+button{margin-left:6px}
 #wrap td>button[data-open]{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:13px}
@@ -379,9 +380,9 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
     <div id="dash" hidden></div>
     <div class="ov" id="overview" hidden></div>
     <div class="wrap" id="wrap"><table>
-      <thead><tr><th>Leverancier</th><th>Project</th><th class="sort" id="thAmt" tabindex="0" role="button" title="Sorteer op bedrag">Bedrag</th><th class="sort" id="thDate" tabindex="0" role="button" title="Sorteer op ontvangstdatum">Ontvangen</th><th>PDF</th><th></th></tr></thead>
+      <thead><tr><th>Leverancier</th><th>Project</th><th class="sort" id="thAmt" tabindex="0" role="button" title="Sorteer op bedrag">Bedrag</th><th class="sort" id="thDate" tabindex="0" role="button" title="Sorteer op ontvangstdatum">Ontvangen</th><th>Bestand</th><th></th></tr></thead>
       <tbody id="rows"></tbody>
-    </table><div class="empty" id="empty" hidden>Hier staan nog geen offertes. Voeg de eerste pdf toe met “Offerte toevoegen”.</div></div>
+    </table><div class="empty" id="empty" hidden>Hier staan nog geen offertes. Voeg de eerste pdf of Excel toe met “Offerte toevoegen”.</div></div>
     <p class="note">Bestanden worden opgeslagen waar de zijbalk aangeeft (een map naar keuze, of deze browser). Bewaar de originele e-mails als back-up.</p>
   </main>
 </div>
@@ -397,7 +398,7 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
     <div><label>Datum ontvangen</label><input id="fDate" type="date"></div></div>
     <label>Notities</label><textarea id="fNote" rows="2"></textarea>
     <label>Trefwoorden (gescheiden door komma's)</label><input id="fTags" placeholder="bv. zink, 25 jaar garantie, steiger inbegrepen">
-    <label id="fileLbl">Pdf-bestand</label><input id="fFile" type="file" accept="application/pdf,.pdf"><div class="note" id="aiMsg" aria-live="polite"></div>
+    <label id="fileLbl">Bestand (pdf of Excel)</label><input id="fFile" type="file" accept="application/pdf,.pdf,.xlsx,.xlsm,.xls,.csv"><div class="note" id="aiMsg" aria-live="polite"></div>
     <div class="msg" id="msg" role="alert"></div>
     <div class="btns"><button type="button" class="s" id="cancel">Annuleren</button><button class="p" type="submit">Offerte opslaan</button></div>
   </form>
@@ -412,7 +413,7 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
     <div><label>Categorie (optioneel)</label><input id="cGrp" list="cGrpList" autocomplete="off" placeholder="bv. Dak"><datalist id="cGrpList"></datalist></div></div>
     <label>Notities</label><textarea id="cNote" rows="2"></textarea>
     <label>Trefwoorden (gescheiden door komma's)</label><input id="cTags" placeholder="bv. dakpannen, isolatie, 2026">
-    <label id="cFileLbl">Pdf-bestand</label><input id="cFile" type="file" accept="application/pdf,.pdf"><div class="note" id="cAi" aria-live="polite"></div>
+    <label id="cFileLbl">Bestand (pdf of Excel)</label><input id="cFile" type="file" accept="application/pdf,.pdf,.xlsx,.xlsm,.xls,.csv"><div class="note" id="cAi" aria-live="polite"></div>
     <div class="msg" id="cMsg2" role="alert"></div>
     <div class="btns"><button type="button" class="s" id="cCancel">Annuleren</button><button class="p" type="submit" id="cSave">Opslaan</button></div>
   </form>
@@ -490,8 +491,8 @@ function metaOp(mode,fn){return new Promise(res=>{try{const r=fn(db.transaction(
 async function writePdf(rec,blob){
   const parts=[rec.category,rec.subcategory].filter(Boolean).map(san);let d=dir;
   for(const p of parts)d=await d.getDirectoryHandle(p,{create:true});
-  const base=san(rec.fileName).replace(/\.pdf$/i,"");let name=base+".pdf",n=1;
-  while(await d.getFileHandle(name).then(()=>true,()=>false)){n++;name=base+"-"+n+".pdf"}
+  const ext=((rec.fileName||"").match(/\.(pdf|xlsx|xlsm|xls|csv)$/i)||[".pdf"])[0].toLowerCase(),base=san(rec.fileName).replace(/\.(pdf|xlsx|xlsm|xls|csv)$/i,"");let name=base+ext,n=1;
+  while(await d.getFileHandle(name).then(()=>true,()=>false)){n++;name=base+"-"+n+ext}
   const w=await(await d.getFileHandle(name,{create:true})).createWritable();await w.write(blob);await w.close();
   return [...parts,name].join("/");
 }
@@ -667,7 +668,7 @@ function render(){
   renderCats();
   $("clients").hidden=cur!==CL;$("projects").hidden=cur!==PJ;$("catalog").hidden=cur!==CT;
   $("addBtn").textContent=cur===CL?"Klant toevoegen":cur===CT?"Catalogus toevoegen":"Offerte toevoegen";
-  $("q").placeholder=cur===CL?"Zoek klanten (a, b)":cur===PJ?"Zoek project of leverancier":cur===CT?"Zoek in catalogus":"Zoek ook in pdf (woord, woord)";
+  $("q").placeholder=cur===CL?"Zoek klanten (a, b)":cur===PJ?"Zoek project of leverancier":cur===CT?"Zoek in catalogus":"Zoek ook in pdf en Excel (woord, woord)";
   if(cur===CT){$("wrap").hidden=true;$("overview").hidden=true;$("dash").hidden=true;$("title").textContent="Catalogus";renderCatalog();return}
   if(cur===PJ){$("wrap").hidden=true;$("overview").hidden=true;$("dash").hidden=true;$("title").textContent="Projecten";renderProjects();return}
   if(cur===CL){$("wrap").hidden=true;$("overview").hidden=true;$("dash").hidden=true;renderClients();return}
@@ -693,11 +694,11 @@ function render(){
   quotes.forEach(x=>{if(x.amount!==""&&x.amount!=null&&(lowest[gk(x)]==null||x.amount<lowest[gk(x)]))lowest[gk(x)]=x.amount});
   const showCat=cur==="All"||!!term;const inPdf=x=>!!term&&!!x.text&&!hit([x.supplier,x.project,x.notes,x.category,x.subcategory,(x.tags||[]).join(" ")].join(" "),term);
   $("rows").innerHTML=list.map(x=>`<tr>
-   <td><strong>${(()=>{const c=clientByName(x.supplier);return c?(rateDot(c.rating)||'<i class="rdot" style="--r:var(--line)" title="Klant zonder beoordeling"></i>'):'<i class="rdot" style="--r:var(--line)" title="Niet in je klantenlijst, of de naam komt niet overeen"></i>'})()}${esc(x.supplier)}</strong>${(showCat||(!curSub&&x.subcategory))?`<div class="note">${esc(x.category)}${x.subcategory?" / "+esc(x.subcategory):""}</div>`:""}${x.notes?`<div class="note clip" tabindex="0">${by4(x.notes)}</div>`:""}${(x.tags||[]).length?`<div class="tags">${tagRows(x.tags,"data-tag")}</div>`:""}${inPdf(x)?'<div class="note" style="color:var(--acc);font-weight:600">Gevonden in de pdf</div>':""}</td>
+   <td><strong>${(()=>{const c=clientByName(x.supplier);return c?(rateDot(c.rating)||'<i class="rdot" style="--r:var(--line)" title="Klant zonder beoordeling"></i>'):'<i class="rdot" style="--r:var(--line)" title="Niet in je klantenlijst, of de naam komt niet overeen"></i>'})()}${esc(x.supplier)}</strong>${(showCat||(!curSub&&x.subcategory))?`<div class="note">${esc(x.category)}${x.subcategory?" / "+esc(x.subcategory):""}</div>`:""}${x.notes?`<div class="note clip" tabindex="0">${by4(x.notes)}</div>`:""}${(x.tags||[]).length?`<div class="tags">${tagRows(x.tags,"data-tag")}</div>`:""}${inPdf(x)?'<div class="note" style="color:var(--acc);font-weight:600">Gevonden in het bestand</div>':""}</td>
    <td><div class="clip" tabindex="0">${by4(x.project)||"–"}</div></td>
    <td class="amt">${money(x.amount)}${x.amount!==""&&x.amount===lowest[gk(x)]&&quotes.filter(y=>gk(y)===gk(x)&&y.amount!=="").length>1?'<span class="low">Laagste</span>':""}</td>
    <td class="dt">${esc(x.date)||"–"}</td>
-   <td>${(x.blob||x.path)?`<button class="s" data-open="${x.id}">Bekijken</button>`:'<span class="note">geen</span>'}</td>
+   <td>${(x.blob||x.path)?`<button class="s" data-open="${x.id}">Bekijken</button>${isXl(x.fileName)?`<span class="ftype">${esc((x.fileName.match(/\.(\w+)$/)||["","xls"])[1].toUpperCase())}</span>`:""}`:'<span class="note">geen</span>'}</td>
    <td class="act"><button class="s" data-edit="${x.id}">Bewerken</button><button class="s del ico" data-del="${x.id}" title="Verwijderen"><span class="vh">Verwijderen</span></button></td></tr>`).join("");
   $("empty").hidden=list.length>0;
 }
@@ -708,8 +709,8 @@ function openForm(rec){
   $("fCat").value=rec?rec.category:(cur!=="All"&&catObj(cur)?cur:cats[0].name);fileText=null;$("aiMsg").textContent="";
   $("projList").innerHTML=[...new Map(quotes.filter(q=>q.project&&q.project.trim()).map(q=>[normN(q.project),q.project.trim()])).values()].sort((a,b)=>a.localeCompare(b,"nl")).map(n=>`<option value="${esc(n)}">`).join("");fillSubs(rec?rec.subcategory:curSub);
   if(rec){$("fSup").value=rec.supplier;$("fPro").value=rec.project;$("fAmt").value=rec.amount;$("fDate").value=rec.date;$("fNote").value=rec.notes;$("fTags").value=(rec.tags||[]).join(", ");
-    $("fileLbl").textContent="Pdf-bestand (huidig: "+(rec.fileName||"geen")+"; kies een nieuw bestand om te vervangen)"}
-  else{$("fDate").value=new Date().toISOString().slice(0,10);$("fileLbl").textContent="Pdf-bestand"}
+    $("fileLbl").textContent="Bestand (huidig: "+(rec.fileName||"geen")+"; kies een nieuw bestand om te vervangen)"}
+  else{$("fDate").value=new Date().toISOString().slice(0,10);$("fileLbl").textContent="Bestand (pdf of Excel)"}
   $("dlg").showModal();
 }
 
@@ -875,11 +876,64 @@ function pdfLib(){return pjP||(pjP=(async()=>{const[lib,wk]=await Promise.all([g
 async function pdfText(blob){const m=await pdfLib();const task=m.getDocument({data:new Uint8Array(await blob.arrayBuffer())}),doc=await task.promise;let t="";
   try{for(let i=1;i<=Math.min(doc.numPages,80)&&t.length<100000;i++){const pg=await doc.getPage(i),c=await pg.getTextContent();t+=c.items.map(x=>x.str+(x.hasEOL?"\n":" ")).join("")+"\n"}}finally{try{task.destroy()}catch(e){}}
   return t.replace(/[ \t\u00a0]+/g," ").replace(/ ?\n ?/g,"\n").replace(/\n{2,}/g,"\n").trim().slice(0,100000)}
+/* ---------- Excel / csv: lezen, doorzoekbaar maken, bekijken ---------- */
+const EXT=/\.(pdf|xlsx|xlsm|xls|csv)$/i,isXl=n=>/\.(xlsx|xlsm|xls|csv)$/i.test(n||"");
+const MIME={pdf:"application/pdf",xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",xlsm:"application/vnd.ms-excel.sheet.macroEnabled.12",xls:"application/vnd.ms-excel",csv:"text/csv"};
+const mimeOf=n=>MIME[((n||"").match(/\.(\w+)$/)||[])[1]?.toLowerCase()]||"application/octet-stream";
+const fileBlob=async f=>new Blob([await f.arrayBuffer()],{type:mimeOf(f.name)});
+async function unzip(blob){const b=new Uint8Array(await blob.arrayBuffer()),dv=new DataView(b.buffer);let e=-1;
+  for(let i=b.length-22;i>=Math.max(0,b.length-65557);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error("zip");const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out={};
+  for(let i=0;i<n&&dv.getUint32(p,true)===0x02014b50;i++){const meth=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    out[new TextDecoder().decode(b.subarray(p+46,p+46+nl))]={meth,cs,lo};p+=46+nl+el+cl}
+  return{get:async nm=>{const f=out[nm];if(!f)return null;const ln=dv.getUint16(f.lo+26,true),le=dv.getUint16(f.lo+28,true),st=f.lo+30+ln+le,d=b.subarray(st,st+f.cs);
+    if(f.meth===0)return new TextDecoder().decode(d);
+    return new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text()}}}
+const colNo=r=>{let n=0;for(const ch of (r.match(/^[A-Z]+/i)||[""])[0].toUpperCase())n=n*26+ch.charCodeAt(0)-64;return n-1};
+function csvRows(t){const first=t.split("\n",1)[0],d=[";","\t",","].map(c=>[c,first.split(c).length]).sort((a,b)=>b[1]-a[1])[0][0];
+  const rows=[];let r=[],c="",q=false;for(let i=0;i<t.length&&rows.length<2000;i++){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+    else if(ch==='"')q=true;else if(ch===d){r.push(c);c=""}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;r.push(c);c="";if(r.some(x=>x!==""))rows.push(r);r=[]}else c+=ch}
+  if(c!==""||r.length){r.push(c);if(r.some(x=>x!==""))rows.push(r)}return rows}
+async function readSheets(blob,name){
+  if(/\.csv$/i.test(name)){const buf=await blob.arrayBuffer();let t;try{t=new TextDecoder("utf-8",{fatal:true}).decode(buf)}catch(e){t=new TextDecoder("windows-1252").decode(buf)}
+    return[{name:"",rows:csvRows(t.replace(/^﻿/,""))}]}
+  if(!/\.xls[xm]$/i.test(name))return null;
+  const z=await unzip(blob),X=s=>s?new DOMParser().parseFromString(s,"application/xml"):null;
+  const wb=X(await z.get("xl/workbook.xml")),rl=X(await z.get("xl/_rels/workbook.xml.rels")),ss=X(await z.get("xl/sharedStrings.xml")),st=X(await z.get("xl/styles.xml"));
+  const strs=ss?[...ss.getElementsByTagName("si")].map(si=>[...si.getElementsByTagName("t")].filter(t=>t.parentNode.nodeName!=="rPh").map(t=>t.textContent).join("")):[];
+  const fm={};st&&[...st.getElementsByTagName("numFmt")].forEach(n=>fm[n.getAttribute("numFmtId")]=n.getAttribute("formatCode")||"");
+  const kindOf=id=>{const code=fm[id];if(code==null)return[14,15,16,17,22].includes(id)?"d":[2,4,10,39,40,43,44].includes(id)?"2":"";
+    const c=code.replace(/\[[^\]]*\]|"[^"]*"|\\./g,"");if(/[dy]/i.test(c)&&!/[0#]/.test(c))return"d";return/0[.,]00/.test(c)?"2":""};
+  const xfs=st&&st.getElementsByTagName("cellXfs")[0]?[...st.getElementsByTagName("cellXfs")[0].children].map(x=>kindOf(+x.getAttribute("numFmtId")||0)):[];
+  const rel={};rl&&[...rl.getElementsByTagName("Relationship")].forEach(r=>rel[r.getAttribute("Id")]=r.getAttribute("Target"));
+  const out=[];
+  for(const sh of wb?[...wb.getElementsByTagName("sheet")].slice(0,20):[]){
+    let tg=rel[sh.getAttribute("r:id")]||"";tg=tg.startsWith("/")?tg.slice(1):"xl/"+tg;const sx=X(await z.get(tg));if(!sx)continue;
+    const rows=[];
+    for(const r of sx.getElementsByTagName("row")){if(rows.length>=2000)break;const row=[];
+      for(const c of r.getElementsByTagName("c")){const ci=colNo(c.getAttribute("r")||"");if(ci<0||ci>59)continue;
+        const t=c.getAttribute("t"),v=(c.getElementsByTagName("v")[0]||{}).textContent??"";let val="";
+        if(t==="s")val=strs[+v]??"";else if(t==="inlineStr")val=[...c.getElementsByTagName("t")].map(x=>x.textContent).join("");
+        else if(t==="str"||t==="e")val=v;else if(t==="b")val=v==="1"?"WAAR":"ONWAAR";
+        else if(v!==""&&!isNaN(+v)){const k=xfs[+c.getAttribute("s")||0]||"",n=+v;
+          if(k==="d")val=new Date(Date.UTC(1899,11,30)+Math.round(n)*864e5).toISOString().slice(0,10).split("-").reverse().join("/");
+          else if(k==="2")val=n.toLocaleString("nl-BE",{minimumFractionDigits:2,maximumFractionDigits:2});
+          else val=Number.isInteger(n)?String(n):String(+n.toPrecision(12)).replace(".",",")}
+        else val=v;
+        row[ci]=val}
+      if(row.some(x=>x!=null&&x!==""))rows.push(Array.from(row,x=>x==null?"":x))}
+    out.push({name:sh.getAttribute("name")||"",rows})}
+  return out}
+const sheetsText=sh=>sh.map(x=>(x.name?x.name+"\n":"")+x.rows.map(r=>r.filter(c=>c!=="").join("  ")).join("\n")).join("\n").replace(/[ \t ]{3,}/g,"  ").trim().slice(0,100000);
+async function docText(blob,name){if(isXl(name)){const sh=await readSheets(blob,name);return sh?sheetsText(sh):""}return pdfText(blob)}
+function sheetPage(sh,title,url,fname){const num=/^-?[\d.\s]*\d(,\d+)?$/;
+  return `<!doctype html><html lang="nl"><meta charset="utf-8"><title>${esc(title)}</title><style>body{font:13px/1.4 system-ui,Arial,sans-serif;margin:0;color:#1b2430;background:#f4f5f7}header{position:sticky;top:0;display:flex;gap:12px;align-items:center;padding:10px 18px;background:#fff;border-bottom:1px solid #d9dde3}header b{flex:1;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header a{font:500 13px system-ui;color:#0f5e8f;border:1px solid #d9dde3;border-radius:6px;padding:6px 12px;text-decoration:none}header a:hover{border-color:#0f5e8f;background:#eef6fb}main{padding:16px 18px}h2{font-size:14px;margin:18px 0 8px}.w{overflow:auto;background:#fff;border:1px solid #d9dde3;border-radius:8px}table{border-collapse:collapse;min-width:100%}td{padding:5px 10px;border:1px solid #eceff2;white-space:nowrap;max-width:420px;overflow:hidden;text-overflow:ellipsis}td.n{text-align:right;font-variant-numeric:tabular-nums}tr:first-child td{font-weight:600;background:#f7f8fa}p{color:#6b7683}</style><header><b>${esc(title)}</b>${url?`<a href="${url}" download="${esc(fname)}">Downloaden</a>`:""}</header><main>${sh.map(x=>`${x.name?`<h2>${esc(x.name)}</h2>`:""}${x.rows.length?`<div class="w"><table>${x.rows.map(r=>"<tr>"+r.map(c=>`<td${num.test(c)?' class="n"':""}>${esc(c)}</td>`).join("")+"</tr>").join("")}</table></div>`:"<p>Leeg blad.</p>"}${x.rows.length>=2000?"<p>Alleen de eerste 2000 rijen worden getoond.</p>":""}`).join("")}</main></html>`}
 let idxBusy=false;const idxTried=new Set();
 async function indexMissing(){if(idxBusy)return;const todo=()=>quotes.concat(catalog).filter(q=>typeof q.text!=="string"&&(q.blob||(q.path&&dir))&&!idxTried.has(q.id));
   if(!todo().length)return;idxBusy=true;const n0=todo().length;let n=0,ch=false;const note=$("idxNote");
-  try{for(const q of todo()){idxTried.add(q.id);note.hidden=false;note.textContent="PDF’s doorzoekbaar maken… "+(++n)+"/"+n0;
-    try{const b=q.blob||await readPdf(q.path);q.text=await pdfText(b);ch=true;if(!dir)await put(q)}catch(e){}}
+  try{for(const q of todo()){idxTried.add(q.id);note.hidden=false;note.textContent="Bestanden doorzoekbaar maken… "+(++n)+"/"+n0;
+    try{const b=q.blob||await readPdf(q.path);q.text=await docText(b,q.fileName);ch=true;if(!dir)await put(q)}catch(e){}}
     if(ch&&dir)await saveIndex().catch(()=>{})}finally{idxBusy=false;note.hidden=true;if(ch&&$("q").value.trim())render()}}
 
 /* ---------- automatisch invullen uit de pdf ---------- */
@@ -914,9 +968,9 @@ function pickProject(t){const m=t.match(/(?:project|werf|betreft|onderwerp)\s*[:
   return m?m[1].trim().slice(0,70):""}
 let fileText=null;
 async function autoFill(){const f=$("fFile").files[0],am=$("aiMsg");fileText=null;am.textContent="";if(!f)return;
-  am.textContent="De pdf wordt gelezen…";let t="";try{t=await pdfText(f)}catch(e){am.textContent="";return}
+  am.textContent="Het bestand wordt gelezen…";let t="";try{t=await docText(f,f.name)}catch(e){am.textContent="";return}
   if($("fFile").files[0]!==f)return;fileText={f,t};
-  if(!t){am.textContent="Geen tekst gevonden in deze pdf (waarschijnlijk een scan). Vul de gegevens zelf in.";return}
+  if(!t){am.textContent=isXl(f.name)?"Geen gegevens gevonden in dit bestand (het oude .xls-formaat kan ik niet lezen; bewaar het als .xlsx). Vul de gegevens zelf in.":"Geen tekst gevonden in deze pdf (waarschijnlijk een scan). Vul de gegevens zelf in.";return}
   const got=[],mark=el=>{el.classList.add("auto");el.addEventListener("input",()=>el.classList.remove("auto"),{once:true})};
   const today=new Date().toISOString().slice(0,10);
   let inclNote=false;const sup=pickSupplier(t),amt=pickAmount(t),dt=pickDate(t),pr=pickProject(t);
@@ -924,14 +978,14 @@ async function autoFill(){const f=$("fFile").files[0],am=$("aiMsg");fileText=nul
   if(amt&&$("fAmt").value===""){$("fAmt").value=amt.v.toFixed(2);mark($("fAmt"));got.push("bedrag");if(amt.incl)inclNote=true}
   if(dt&&(!$("fDate").value||(!editing&&$("fDate").value===today))){$("fDate").value=dt;mark($("fDate"));got.push("datum")}
   if(pr&&!$("fPro").value.trim()){$("fPro").value=pr;mark($("fPro"));got.push("project")}
-  am.textContent=got.length?"Automatisch ingevuld uit de pdf: "+got.join(", ")+". Controleer de gegevens."+(inclNote?" Let op: het bedrag is het totaal incl. btw (er is geen bedrag excl. btw gevonden). Pas het aan naar excl. btw.":""):"Ik kon geen gegevens uit de pdf halen. Vul ze zelf in."}
+  am.textContent=got.length?"Automatisch ingevuld uit het bestand: "+got.join(", ")+". Controleer de gegevens."+(inclNote?" Let op: het bedrag is het totaal incl. btw (er is geen bedrag excl. btw gevonden). Pas het aan naar excl. btw.":""):"Ik kon geen gegevens uit het bestand halen. Vul ze zelf in."}
 $("fFile").addEventListener("change",autoFill);
 (()=>{let n=0;const has=e=>e.dataTransfer&&[...(e.dataTransfer.types||[])].includes("Files");
   addEventListener("dragenter",e=>{if(has(e)){n++;document.body.classList.add("dropping")}});
   addEventListener("dragleave",e=>{if(has(e)&&--n<=0){n=0;document.body.classList.remove("dropping")}});
   addEventListener("dragover",e=>{if(has(e))e.preventDefault()});
   addEventListener("drop",async e=>{if(!has(e))return;e.preventDefault();n=0;document.body.classList.remove("dropping");
-    const f=[...e.dataTransfer.files].find(x=>/pdf$/i.test(x.name)||x.type==="application/pdf");if(!f)return;
+    const f=[...e.dataTransfer.files].find(x=>EXT.test(x.name));if(!f)return;
     if(cur===CT||$("cdlg").open){catDrop(f);return}
     if(document.querySelector("dialog[open]")&&!$("dlg").open)return;
     if(!$("dlg").open){if(!await guard())return;if(!cats.length){await ask("Voeg eerst een categorie toe.");return}if(cur===CL)cur="All";openForm()}
@@ -982,7 +1036,7 @@ function ctHay(x){return [x.supplier,x.title,x.group,x.notes,x.fileName,(x.tags|
 function renderCatalog(){const el=$("catalog"),term=$("q").value.trim().toLowerCase();
   let list=catalog.slice();
   if(term)list=list.filter(x=>hit(ctHay(x)+" "+(x.text||""),term));
-  if(!catalog.length){el.innerHTML='<div class="dcard"><p class="dnote">Hier bewaar je prijslijsten en catalogi (pdf) van je leveranciers. Klik op “Catalogus toevoegen” of sleep een pdf in dit venster. Daarna kun je ook zoeken op woorden in de pdf zelf.</p></div>';return}
+  if(!catalog.length){el.innerHTML='<div class="dcard"><p class="dnote">Hier bewaar je prijslijsten en catalogi (pdf of Excel) van je leveranciers. Klik op “Catalogus toevoegen” of sleep een bestand in dit venster. Daarna kun je ook zoeken op woorden in de pdf zelf.</p></div>';return}
   if(!list.length){el.innerHTML='<div class="dcard"><p class="dnote">Niets gevonden in de catalogus.</p></div>';return}
   const m=new Map();list.forEach(x=>{const k=normN(x.supplier)||x.supplier.toLowerCase();const g=m.get(k)||{k,name:x.supplier,items:[]};g.items.push(x);m.set(k,g)});
   const gs=[...m.values()].sort((a,b)=>a.name.localeCompare(b.name,"nl"));
@@ -990,7 +1044,7 @@ function renderCatalog(){const el=$("catalog"),term=$("q").value.trim().toLowerC
     g.items.sort((a,b)=>(b.date||"").localeCompare(a.date||"")||a.title.localeCompare(b.title,"nl"));
     return `<div class="ctgrp"><button type="button" class="pjh" data-ctg="${esc(g.k)}" aria-expanded="${op}"><svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><b>${cl?rateDot(cl.rating):""}${esc(g.name)}</b><span>${g.items.length===1?"1 document":g.items.length+" documenten"}</span></button>`+
       (op?g.items.map(x=>{const inPdf=!!term&&!!x.text&&!hit(ctHay(x),term);
-        return `<div class="cati"><div class="ct"><strong>${esc(x.title)}</strong><small>${[x.date?"Geldig vanaf "+esc(x.date):"",x.group?esc(x.group):"",esc(x.fileName||"")].filter(Boolean).join(" · ")}</small>${x.notes?`<small>${esc(x.notes)}</small>`:""}${(x.tags||[]).length?`<div class="tags">${tagRows(x.tags,"data-ctag")}</div>`:""}${inPdf?'<small style="color:var(--acc);font-weight:600">Gevonden in de pdf</small>':""}</div>
+        return `<div class="cati"><div class="ct"><strong>${esc(x.title)}</strong><small>${[x.date?"Geldig vanaf "+esc(x.date):"",x.group?esc(x.group):"",esc(x.fileName||"")].filter(Boolean).join(" · ")}</small>${x.notes?`<small>${esc(x.notes)}</small>`:""}${(x.tags||[]).length?`<div class="tags">${tagRows(x.tags,"data-ctag")}</div>`:""}${inPdf?'<small style="color:var(--acc);font-weight:600">Gevonden in het bestand</small>':""}</div>
           <div class="acts">${x.blob||x.path?`<button type="button" class="s" data-ctopen="${esc(x.id)}">Bekijken</button>`:""}<button type="button" class="s" data-ctedit="${esc(x.id)}">Bewerken</button><button type="button" class="s del" data-ctdel="${esc(x.id)}">Verwijderen</button></div></div>`}).join(""):"")+"</div>"}).join("")}
 $("catalog").onclick=async e=>{const t=e.target.closest("button");if(!t)return;
   if(t.dataset.ctg!==undefined){const k=t.dataset.ctg;ctClosed.has(k)?ctClosed.delete(k):ctClosed.add(k);render();return}
@@ -999,11 +1053,11 @@ $("catalog").onclick=async e=>{const t=e.target.closest("button");if(!t)return;
   if(t.dataset.ctopen){openQuotePdf(rec);return}
   if(!await guard())return;
   if(t.dataset.ctedit){openCatForm(rec);return}
-  if(await ask("“"+rec.title+"” van "+rec.supplier+" verwijderen? De pdf wordt ook verwijderd.","Verwijderen")){
+  if(await ask("“"+rec.title+"” van "+rec.supplier+" verwijderen? Het bestand wordt ook verwijderd.","Verwijderen")){
     try{if(dir){if(rec.path)await removePdf(rec.path).catch(()=>{});catalog=catalog.filter(x=>x.id!==id);await saveIndex()}else{await del(id);catalog=catalog.filter(x=>x.id!==id)}}catch(err){}
     render()}};
 function openCatForm(rec){ctEditing=rec||null;cFileText=null;$("cdTitle").textContent=rec?"Catalogus bewerken":"Catalogus toevoegen";
-  $("cSave").textContent=rec?"Wijzigingen opslaan":"Opslaan";$("cFileLbl").textContent=rec?"Pdf vervangen (optioneel)":"Pdf-bestand";
+  $("cSave").textContent=rec?"Wijzigingen opslaan":"Opslaan";$("cFileLbl").textContent=rec?"Bestand vervangen (optioneel)":"Bestand (pdf of Excel)";
   $("cSup").value=rec?rec.supplier:"";$("cTit").value=rec?rec.title:"";$("cDate").value=rec?rec.date||"":"";$("cGrp").value=rec?rec.group||"":"";
   $("cNote").value=rec?rec.notes||"":"";$("cTags").value=rec?(rec.tags||[]).join(", "):"";$("cFile").value="";$("cAi").textContent="";$("cMsg2").textContent="";
   const names=new Map();[...clients.map(c=>c.name),...catalog.map(x=>x.supplier),...quotes.map(x=>x.supplier)].forEach(n=>{n=(n||"").trim();if(n&&!names.has(normN(n)))names.set(normN(n),n)});
@@ -1014,30 +1068,30 @@ function pickTitle(t){const m=t.match(/(?:prijslijst|prijslijsten|productcatalog
   if(m)return m[0].trim().replace(/\s{2,}/g," ").slice(0,70);
   const l=t.split("\n").map(x=>x.trim()).find(x=>x.length>=4&&x.length<=70);return l||""}
 async function catAutoFill(){const f=$("cFile").files[0],am=$("cAi");cFileText=null;am.textContent="";if(!f)return;
-  am.textContent="De pdf wordt gelezen…";let t="";try{t=await pdfText(f)}catch(e){am.textContent="";return}
+  am.textContent="Het bestand wordt gelezen…";let t="";try{t=await docText(f,f.name)}catch(e){am.textContent="";return}
   if($("cFile").files[0]!==f)return;cFileText={f,t};
-  if(!t){am.textContent="Geen tekst gevonden in deze pdf (waarschijnlijk een scan). Zoeken in de pdf is dan niet mogelijk.";return}
+  if(!t){am.textContent=isXl(f.name)?"Geen gegevens gevonden in dit bestand (het oude .xls-formaat kan ik niet lezen; bewaar het als .xlsx). Zoeken in het bestand is dan niet mogelijk.":"Geen tekst gevonden in deze pdf (waarschijnlijk een scan). Zoeken in de pdf is dan niet mogelijk.";return}
   const got=[],mark=el=>{el.classList.add("auto");el.addEventListener("input",()=>el.classList.remove("auto"),{once:true})};
   const sup=pickSupplier(t),tit=pickTitle(t),dt=pickDate(t,true);
   if(sup&&!$("cSup").value.trim()){$("cSup").value=sup;mark($("cSup"));got.push("leverancier")}
   if(tit&&!$("cTit").value.trim()){$("cTit").value=tit;mark($("cTit"));got.push("titel")}
   if(dt&&!$("cDate").value){$("cDate").value=dt;mark($("cDate"));got.push("datum")}
-  am.textContent=got.length?"Automatisch ingevuld uit de pdf: "+got.join(", ")+". Controleer de gegevens.":"De pdf is gelezen en wordt doorzoekbaar. Vul de gegevens zelf in."}
+  am.textContent=got.length?"Automatisch ingevuld uit het bestand: "+got.join(", ")+". Controleer de gegevens.":"Het bestand is gelezen en wordt doorzoekbaar. Vul de gegevens zelf in."}
 $("cFile").addEventListener("change",catAutoFill);
 async function catDrop(f){if(document.querySelector("dialog[open]")&&!$("cdlg").open)return;
   if(!$("cdlg").open){if(!await guard())return;openCatForm()}
   const dt=new DataTransfer();dt.items.add(f);$("cFile").files=dt.files;catAutoFill()}
 $("cCancel").onclick=()=>$("cdlg").close();
 $("cform").onsubmit=async e=>{e.preventDefault();const f=$("cFile").files[0],m=$("cMsg2");
-  if(f&&!/pdf$/i.test(f.name)&&f.type!=="application/pdf"){m.textContent="Kies een pdf-bestand.";return}
+  if(f&&!EXT.test(f.name)){m.textContent="Kies een pdf- of Excel-bestand.";return}
   const sup=$("cSup").value.trim(),tit=$("cTit").value.trim();
   if(!sup){m.textContent="Geef de naam van de leverancier in.";return}
   if(!tit){m.textContent="Geef een titel in, bijvoorbeeld “Prijslijst 2026”.";return}
-  if(!f&&!ctEditing){m.textContent="Voeg de pdf toe.";return}
+  if(!f&&!ctEditing){m.textContent="Voeg het bestand toe.";return}
   const ed=ctEditing,rec={id:ed?ed.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:"catalog",category:"Catalogus",subcategory:sup,
     supplier:sup,title:tit,date:$("cDate").value,group:$("cGrp").value.trim(),notes:$("cNote").value.trim(),tags:$("cTags").value.split(",").map(x=>x.trim()).filter(Boolean),
-    fileName:f?f.name:ed.fileName,blob:f?new Blob([await f.arrayBuffer()],{type:"application/pdf"}):ed.blob,text:f?undefined:ed.text,added:ed?ed.added:new Date().toISOString().slice(0,10)};
-  if(f){if(cFileText&&cFileText.f===f)rec.text=cFileText.t;else{m.textContent="De pdf wordt gelezen…";try{rec.text=await pdfText(rec.blob)}catch(err){}m.textContent=""}}
+    fileName:f?f.name:ed.fileName,blob:f?await fileBlob(f):ed.blob,text:f?undefined:ed.text,added:ed?ed.added:new Date().toISOString().slice(0,10)};
+  if(f){if(cFileText&&cFileText.f===f)rec.text=cFileText.t;else{m.textContent="Het bestand wordt gelezen…";try{rec.text=await docText(rec.blob,rec.fileName)}catch(err){}m.textContent=""}}
   try{
     if(dir){const old=ed&&ed.path;
       if(f){rec.path=await writePdf(rec,rec.blob);if(old&&old!==rec.path)await removePdf(old).catch(()=>{})}else rec.path=old;
@@ -1221,15 +1275,15 @@ $("cancel").onclick=()=>$("dlg").close();
 $("form").onsubmit=async e=>{
   e.preventDefault();
   const f=$("fFile").files[0];
-  if(f&&!/pdf$/i.test(f.name)&&f.type!=="application/pdf"){$("msg").textContent="Kies een pdf-bestand.";return}
+  if(f&&!EXT.test(f.name)){$("msg").textContent="Kies een pdf- of Excel-bestand.";return}
   if(!$("fSup").value.trim()){$("msg").textContent="Geef de naam van de leverancier in.";return}
-  if(!f&&!editing){$("msg").textContent="Voeg de pdf toe.";return}
+  if(!f&&!editing){$("msg").textContent="Voeg het bestand toe.";return}
   const a=$("fAmt").value;
   const rec={id:editing?editing.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),
     category:$("fCat").value,subcategory:$("fSub").value,supplier:$("fSup").value.trim(),project:$("fPro").value.trim(),
     amount:a===""?"":parseFloat(a),date:$("fDate").value,notes:$("fNote").value.trim(),tags:$("fTags").value.split(",").map(t=>t.trim()).filter(Boolean),
-    fileName:f?f.name:editing.fileName,blob:f?new Blob([await f.arrayBuffer()],{type:"application/pdf"}):editing.blob,text:f?undefined:editing.text};
-  if(f){if(fileText&&fileText.f===f)rec.text=fileText.t;else{$("msg").textContent="De pdf wordt gelezen…";try{rec.text=await pdfText(rec.blob)}catch(err){}$("msg").textContent=""}}
+    fileName:f?f.name:editing.fileName,blob:f?await fileBlob(f):editing.blob,text:f?undefined:editing.text};
+  if(f){if(fileText&&fileText.f===f)rec.text=fileText.t;else{$("msg").textContent="Het bestand wordt gelezen…";try{rec.text=await docText(rec.blob,rec.fileName)}catch(err){}$("msg").textContent=""}}
   try{
     if(dir){
       const old=editing&&editing.path,want=[rec.category,rec.subcategory].filter(Boolean).map(san).join("/");
@@ -1246,11 +1300,18 @@ $("form").onsubmit=async e=>{
 async function openQuotePdf(rec){if(!rec)return;
   let w=null;try{w=window.open("","_blank")}catch(e){}
   let bl;try{bl=rec.path&&dir?await readPdf(rec.path):rec.blob}catch(err){if(w)w.close();await ask("Dit bestand is niet gevonden in de map. Het is misschien verplaatst of verwijderd.");return}
-  if(!bl){if(w)w.close();await ask("Bij deze offerte is geen pdf opgeslagen.");return}
+  if(!bl){if(w)w.close();await ask("Bij deze offerte is geen bestand opgeslagen.");return}
+  const fr=$("vFrame"),title=(rec.supplier||"Offerte")+" – "+(rec.fileName||"bestand");
+  if(isXl(rec.fileName)){
+    const tb=new Blob([bl],{type:mimeOf(rec.fileName)}),du=URL.createObjectURL(tb);let sh=null;try{sh=await readSheets(bl,rec.fileName)}catch(e){}
+    if(sh&&sh.length){const html=sheetPage(sh,title,du,rec.fileName);
+      if(w&&!w.closed){w.document.open();w.document.write(html);w.document.close();return}
+      dlRec=rec;dlBlob=bl;$("vName").textContent=title;fr.removeAttribute("src");fr.srcdoc=html;$("view").showModal();return}
+    if(w)w.close();const a=document.createElement("a");a.href=du;a.download=rec.fileName||"bestand";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(du),60000);return}
   const pb=bl.type==="application/pdf"?bl:new Blob([bl],{type:"application/pdf"}),u=URL.createObjectURL(pb);
-  if(w&&!w.closed){try{w.document.title=(rec.supplier||"Offerte")+" – "+(rec.fileName||"pdf")}catch(e){}w.location.href=u;setTimeout(()=>URL.revokeObjectURL(u),300000);return}
+  if(w&&!w.closed){try{w.document.title=title}catch(e){}w.location.href=u;setTimeout(()=>URL.revokeObjectURL(u),300000);return}
   if(objUrl)URL.revokeObjectURL(objUrl);objUrl=u;
-  dlRec=rec;dlBlob=bl;$("vName").textContent=rec.supplier+" – "+rec.fileName;$("vFrame").src=objUrl;$("view").showModal()}
+  dlRec=rec;dlBlob=bl;$("vName").textContent=title;fr.removeAttribute("srcdoc");fr.src=objUrl;$("view").showModal()}
 $("rows").onclick=async e=>{
   const t=e.target.closest("button");if(!t)return;
   if(t.dataset.tag){$("q").value=t.dataset.tag;render();return}
@@ -1258,7 +1319,7 @@ $("rows").onclick=async e=>{
   if(!t.dataset.open&&!await guard())return;
   if(t.dataset.open)openQuotePdf(rec);
   else if(t.dataset.edit)openForm(rec);
-  else if(await ask("De offerte van "+rec.supplier+" verwijderen? De pdf wordt ook verwijderd.","Verwijderen")){if(dir){if(rec.path)await removePdf(rec.path).catch(()=>{});quotes=quotes.filter(x=>x.id!==id);await saveIndex()}else{await del(id);quotes=quotes.filter(x=>x.id!==id)}render()}
+  else if(await ask("De offerte van "+rec.supplier+" verwijderen? Het bestand wordt ook verwijderd.","Verwijderen")){if(dir){if(rec.path)await removePdf(rec.path).catch(()=>{});quotes=quotes.filter(x=>x.id!==id);await saveIndex()}else{await del(id);quotes=quotes.filter(x=>x.id!==id)}render()}
 };
 $("vClose").onclick=()=>{$("view").close();$("vFrame").src="about:blank"};
 $("view").addEventListener("click",e=>{const r=$("view").getBoundingClientRect();
