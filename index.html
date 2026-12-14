@@ -126,6 +126,8 @@ main{padding:22px 26px;min-width:0}
 .csel-opt.sel{color:var(--acc);font-weight:600;background:color-mix(in srgb,var(--acc) 10%,transparent)}
 .csel-opt.sel .ck{opacity:1}
 .csel-opt.mute .n{color:var(--mute)}
+.cmulti{min-height:38px;padding:5px 10px;cursor:pointer}.cmv{flex:1;display:flex;flex-wrap:wrap;gap:5px;min-width:0;align-items:center}.cmv .ph{color:var(--mute);padding:3px 0}.cchip{display:inline-flex;align-items:center;gap:2px;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);font-size:13px;font-weight:600;border-radius:5px;padding:2px 3px 2px 8px}.cchip button{border:0;background:none;color:inherit;padding:0 4px;cursor:pointer;font-size:16px;line-height:1;opacity:.7;border-radius:3px}.cchip button:hover{opacity:1;background:color-mix(in srgb,var(--acc) 18%,transparent)}.cmulti[aria-expanded=true] .chv{transform:rotate(180deg);color:var(--acc)}
+#clSubs>div{margin-top:10px}
 input,select,textarea{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 10px;width:100%}
 .top input{width:220px}
 button.p,button.s{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:13.5px;font-weight:500;border-radius:6px;padding:7px 14px;cursor:pointer;border:1px solid var(--line);transition:background .12s,border-color .12s,color .12s,box-shadow .12s}
@@ -434,8 +436,8 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
     <h2 style="margin:0;font:700 26px 'Barlow Condensed',sans-serif" id="clTitle">Klant toevoegen</h2>
     <div class="cllogo"><div class="lav" id="clLogoBox" role="button" tabindex="0" title="Klik om een logo te kiezen"><span class="cci" id="clLogoPrev">?</span><span class="plus" id="clLogoPlus"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 2v8M2 6h8"/></svg></span><button type="button" class="x" id="clLogoDel" title="Logo verwijderen" aria-label="Logo verwijderen" hidden><svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></button></div><small id="clLogoHint">Klik op het vakje om een logo toe te voegen (png, jpg, svg of favicon). Het vervangt de letter op de klantkaart.</small><input type="file" id="clLogoFile" accept="image/*" hidden></div>
     <div class="row"><div><label>Naam / bedrijf</label><input id="clName" autocomplete="off"></div>
-    <div><label>Categorie</label><select id="clCat"></select></div></div>
-    <div id="clSubWrap" hidden><label>Subcategorie</label><select id="clSub"></select></div>
+    <div><label>Categorie</label><div id="clCat" class="csel-btn cmulti" tabindex="0" role="combobox" aria-haspopup="listbox" aria-expanded="false"><span class="cmv"></span><svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div></div></div>
+    <div id="clSubWrap" hidden><div id="clSubs"></div></div>
     <div class="row"><div><label>Contactpersoon</label><input id="clPerson" autocomplete="off"></div>
     <div><label>Telefoon</label><input id="clPhone" type="tel" autocomplete="off"></div></div>
     <label>E-mail</label><input id="clMail" type="email" autocomplete="off">
@@ -604,8 +606,8 @@ function catCol(n){const c=catObj(n);if(!c)return "hsl(205 58% 52%)";if(c.hue==n
 function renderCats(){
   let h=`<button class="cat${cur==="All"?" on":""}" data-c="All"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</span><span>${quotes.length}</span></button>`;
   h+=`<button class="cat${cur===CL&&!curSub?" on":""}" data-c="${CL}" data-k="root" aria-expanded="${openCats.has(CL)}"><span>${svgI("users")}Klanten</span><span>${clients.length}</span></button>`;
-  if(openCats.has(CL))clientCats.forEach(k=>{h+=`<button class="cat sub${cur===CL&&curSub===k?" on":""}" draggable="true" data-c="${CL}" data-s="${esc(k)}" data-k="cat"><span>${cIco(k)}${esc(k)}</span><span>${clients.filter(x=>x.cat===k).length}</span></button>`;
-    if(cur===CL&&curSub===k&&csOpen.has(k))(clientSubs[k]||[]).forEach(u=>{h+=`<button class="cat sub sub2${curCSub===u?" on":""}" data-c="${CL}" data-s="${esc(k)}" data-u="${esc(u)}" data-k="csub"><span>${esc(u)}</span><span>${clients.filter(x=>x.cat===k&&x.sub===u).length}</span></button>`})});
+  if(openCats.has(CL))clientCats.forEach(k=>{h+=`<button class="cat sub${cur===CL&&curSub===k?" on":""}" draggable="true" data-c="${CL}" data-s="${esc(k)}" data-k="cat"><span>${cIco(k)}${esc(k)}</span><span>${clients.filter(x=>inCat(x,k)).length}</span></button>`;
+    if(cur===CL&&curSub===k&&csOpen.has(k))(clientSubs[k]||[]).forEach(u=>{h+=`<button class="cat sub sub2${curCSub===u?" on":""}" data-c="${CL}" data-s="${esc(k)}" data-u="${esc(u)}" data-k="csub"><span>${esc(u)}</span><span>${clients.filter(x=>inSub(x,k,u)).length}</span></button>`})});
   h+=`<button class="cat${cur===PR?" on":""}" data-c="${PR}" data-k="prices" aria-expanded="${pricesOpen}"><span>${svgI("tag")}Prijzen</span><span>${cats.length}</span></button>`;
   if(pricesOpen)h+='<div class="grp">';
   if(pricesOpen)cats.forEach(c=>{
@@ -641,7 +643,7 @@ function renderDash(){
   const rc={good:0,avg:0,bad:0,none:0};clients.forEach(c=>rc[c.rating&&RATES[c.rating]?c.rating:"none"]++);
   const nc=clients.length,usedCats=cats.length-empty;
   const pChips=cats.map(c=>`<button class="chip" style="--c:${catCol(c.name)}" data-c="${esc(c.name)}">${svgI(iconId(c))}${esc(c.name)} <b>${quotes.filter(x=>x.category===c.name).length}</b></button>`).join("")||'<span class="note">Rechtsklik op “Prijzen” in de zijbalk om een categorie toe te voegen.</span>';
-  const cChips=clientCats.map(k=>`<button class="chip" data-go="clients" data-s="${esc(k)}">${cIco(k)}${esc(k)} <b>${clients.filter(x=>x.cat===k).length}</b></button>`).join("");
+  const cChips=clientCats.map(k=>`<button class="chip" data-go="clients" data-s="${esc(k)}">${cIco(k)}${esc(k)} <b>${clients.filter(x=>inCat(x,k)).length}</b></button>`).join("");
   const rbar=nc?`<div class="rbar" title="Beoordeling van je klanten">${["good","avg","bad"].filter(k=>rc[k]).map(k=>`<i style="width:${rc[k]/nc*100}%;background:${RATES[k][1]}"></i>`).join("")}${rc.none?`<i style="width:${rc.none/nc*100}%;background:var(--line)"></i>`:""}</div><div class="rleg">${["good","avg","bad"].map(k=>`<span><i class="rdot" style="--r:${RATES[k][1]}"></i>${RATES[k][0]} ${rc[k]}</span>`).join("")}${rc.none?`<span>Niet beoordeeld ${rc.none}</span>`:""}</div>`:'<p class="dnote">Nog geen klanten toegevoegd.</p>';
   let h=`<div class="welcome"><p>${esc(day)} · ${n===1?"1 offerte":n+" offertes"} in het archief</p><div class="qa"><button class="s" data-act="client">Klant toevoegen</button></div></div>
   <div class="hubs"><div class="hub" style="--k:hsl(205 62% 46%)"><button class="hubm" data-go="prices"><span class="hi">${svgI("tag")}</span><span class="ht"><strong>Prijzen</strong><small>${n===1?"1 offerte":n+" offertes"} in ${cats.length===1?"1 categorie":cats.length+" categorieën"}</small></span><span class="go">${arrow}</span></button><div class="chips cap" tabindex="0" aria-label="Categorieën in Prijzen">${pChips}</div></div>
@@ -1122,38 +1124,38 @@ function pickClientIcon(k){const d=$("ico");let ic=cIconId(k),hu=cHue(k);
   $("iNo").onclick=()=>d.close();d.showModal()}
 async function renameClientCat(k){const v=await renameDlg("",k,"Categorie hernoemen");if(!v||v===k)return;
   if(clientCats.some(x=>x!==k&&x.toLowerCase()===v.toLowerCase())){await ask("Die categorie bestaat al.");return}
-  clientCats=clientCats.map(x=>x===k?v:x);if(clientSubs[k]){clientSubs[v]=clientSubs[k];delete clientSubs[k]}if(clientMeta[k]){clientMeta[v]=clientMeta[k];delete clientMeta[k]}clients.forEach(c=>{if(c.cat===k)c.cat=v});if(cur===CL&&curSub===k)curSub=v;saveClients();render()}
-async function deleteClientCat(k){const n=clients.filter(c=>c.cat===k).length;
+  clientCats=clientCats.map(x=>x===k?v:x);if(clientSubs[k]){clientSubs[v]=clientSubs[k];delete clientSubs[k]}if(clientMeta[k]){clientMeta[v]=clientMeta[k];delete clientMeta[k]}clients.forEach(c=>renCat(c,k,v));if(cur===CL&&curSub===k)curSub=v;saveClients();render()}
+async function deleteClientCat(k){const n=clients.filter(c=>inCat(c,k)).length;
   if(!await ask("Categorie \""+k+"\" verwijderen?"+(n?" De "+n+" klant(en) blijven bestaan, zonder categorie.":""),"Verwijderen"))return;
-  clientCats=clientCats.filter(x=>x!==k);delete clientSubs[k];delete clientMeta[k];clients.forEach(c=>{if(c.cat===k){c.cat="";c.sub=""}});if(cur===CL&&curSub===k){curSub="";curCSub=""}saveClients();render()}
+  clientCats=clientCats.filter(x=>x!==k);delete clientSubs[k];delete clientMeta[k];clients.forEach(c=>dropCat(c,k));if(cur===CL&&curSub===k){curSub="";curCSub=""}saveClients();render()}
 async function addClientSub(k){const v=await renameDlg("","","Nieuwe subcategorie in “"+k+"”","Toevoegen");if(!v)return;
   const l=clientSubs[k]||(clientSubs[k]=[]);
   if(l.some(x=>x.toLowerCase()===v.toLowerCase())){await ask("Die subcategorie bestaat al.");return}
   l.push(v);saveClients();cur=CL;curSub=k;curCSub=v;csOpen.clear();csOpen.add(k);openCats.clear();openCats.add(CL);$("q").value="";render()}
 async function renameClientSub(k,u){const v=await renameDlg("",u,"Subcategorie hernoemen");if(!v||v===u)return;
   const l=clientSubs[k]||[];if(l.some(x=>x!==u&&x.toLowerCase()===v.toLowerCase())){await ask("Die subcategorie bestaat al.");return}
-  clientSubs[k]=l.map(x=>x===u?v:x);clients.forEach(c=>{if(c.cat===k&&c.sub===u)c.sub=v});if(curCSub===u)curCSub=v;saveClients();render()}
-async function deleteClientSub(k,u){const n=clients.filter(c=>c.cat===k&&c.sub===u).length;
+  clientSubs[k]=l.map(x=>x===u?v:x);clients.forEach(c=>chSub(c,k,u,v));if(curCSub===u)curCSub=v;saveClients();render()}
+async function deleteClientSub(k,u){const n=clients.filter(c=>inSub(c,k,u)).length;
   if(!await ask("Subcategorie \""+u+"\" verwijderen?"+(n?" De "+n+" klant(en) blijven bestaan, in \""+k+"\" zonder subcategorie.":""),"Verwijderen"))return;
-  clientSubs[k]=(clientSubs[k]||[]).filter(x=>x!==u);clients.forEach(c=>{if(c.cat===k&&c.sub===u)c.sub=""});if(curCSub===u)curCSub="";saveClients();render()}
+  clientSubs[k]=(clientSubs[k]||[]).filter(x=>x!==u);clients.forEach(c=>chSub(c,k,u,""));if(curCSub===u)curCSub="";saveClients();render()}
 
 function renderClients(){
   const el=$("clients"),term=$("q").value.trim().toLowerCase();
   const cs=curSub&&(clientSubs[curSub]||[]).includes(curCSub)?curCSub:"";
   $("title").textContent=term?"Zoekresultaten in klanten":"Klanten"+(curSub?" / "+curSub:"")+(cs?" / "+cs:"");
-  const base=c=>term||!curSub||(c.cat===curSub&&(!cs||c.sub===cs));
-  const list=clients.filter(c=>base(c)&&(!clientRating||c.rating===clientRating)&&(!term||hit([c.name,c.person,c.email,c.phone,c.address,c.notes,c.cat,c.sub,(c.tags||[]).join(" ")].join(" "),term))).sort((a,b)=>a.name.localeCompare(b.name,"nl"));
-  const cnt=r=>clients.filter(c=>base(c)&&(r===""||c.rating===r)&&(!term||hit([c.name,c.person,c.email,c.phone,c.address,c.notes,c.cat,c.sub,(c.tags||[]).join(" ")].join(" "),term))).length;
+  const base=c=>term||!curSub||(inCat(c,curSub)&&(!cs||cSub(c,curSub)===cs));
+  const list=clients.filter(c=>base(c)&&(!clientRating||c.rating===clientRating)&&(!term||hit([c.name,c.person,c.email,c.phone,c.address,c.notes,cCats(c).join(" "),c.sub,Object.values(c.subs||{}).join(" "),(c.tags||[]).join(" ")].join(" "),term))).sort((a,b)=>a.name.localeCompare(b.name,"nl"));
+  const cnt=r=>clients.filter(c=>base(c)&&(r===""||c.rating===r)&&(!term||hit([c.name,c.person,c.email,c.phone,c.address,c.notes,cCats(c).join(" "),c.sub,Object.values(c.subs||{}).join(" "),(c.tags||[]).join(" ")].join(" "),term))).length;
   const chip=(r,l)=>`<button class="fchip${clientRating===r?" on":""}" data-r="${r}">${r?`<i class="rdot" style="--r:${RATES[r][1]}"></i>`:""}${l}<span>${cnt(r)}</span></button>`;
   let h=`<div class="fbar">${chip("","Alle")}${chip("good","Goed")}${chip("avg","Gemiddeld")}${chip("bad","Slecht")}</div>`;
   const row=(ic,t)=>t?`<div class="crow">${svgI(ic)}<span>${t}</span></div>`:"";
   const card=c=>{const n=quotes.filter(x=>(x.supplier||"").trim().toLowerCase()===c.name.trim().toLowerCase()).length,r=c.rating&&RATES[c.rating]?c.rating:"";
     const rb=["good","avg","bad"].map(k=>`<button type="button" class="rbtn${r===k?" on":""}" style="--r:${RATES[k][1]}" data-rate="${k}" data-id="${c.id}" title="${RATES[k][0]}" aria-label="Beoordeling: ${RATES[k][0].toLowerCase()}" aria-pressed="${r===k}"></button>`).join("");
-    return `<div class="cc" style="--r:${r?RATES[r][1]:"var(--line)"}"><div class="cch">${c.logo?`<span class="cci logo"><img alt="" src="${esc(c.logo)}"></span>`:`<span class="cci">${esc((c.name.trim().charAt(0)||"?").toUpperCase())}</span>`}<div class="cct"><strong>${esc(c.name)}</strong><small>${esc(c.cat)||"Zonder categorie"}${c.sub?" / "+esc(c.sub):""}${r?" · "+RATES[r][0]:""}</small></div><div class="rbtns">${rb}</div></div>${row("user",esc(c.person))}${row("mail",c.email?`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:"")}${row("pin",c.address?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.address)}" target="_blank" rel="noopener">${esc(c.address)}</a>`:"")}${row("phone",c.phone?`<a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>`:"")}${(c.tags||[]).length?`<div class="tags">${tagRows(c.tags,"data-ctag")}</div>`:""}${c.notes?`<p class="cnote clip" tabindex="0">${by4(c.notes)}</p>`:""}<div class="ccf"><span class="note">${n===1?"1 offerte":n+" offertes"}</span><span><button class="s" data-cedit="${c.id}">Bewerken</button> <button class="s del" data-cdel="${c.id}">Verwijderen</button></span></div></div>`};
+    return `<div class="cc" style="--r:${r?RATES[r][1]:"var(--line)"}"><div class="cch">${c.logo?`<span class="cci logo"><img alt="" src="${esc(c.logo)}"></span>`:`<span class="cci">${esc((c.name.trim().charAt(0)||"?").toUpperCase())}</span>`}<div class="cct"><strong>${esc(c.name)}</strong><small>${catLine(c)}${r?" · "+RATES[r][0]:""}</small></div><div class="rbtns">${rb}</div></div>${row("user",esc(c.person))}${row("mail",c.email?`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:"")}${row("pin",c.address?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.address)}" target="_blank" rel="noopener">${esc(c.address)}</a>`:"")}${row("phone",c.phone?`<a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>`:"")}${(c.tags||[]).length?`<div class="tags">${tagRows(c.tags,"data-ctag")}</div>`:""}${c.notes?`<p class="cnote clip" tabindex="0">${by4(c.notes)}</p>`:""}<div class="ccf"><span class="note">${n===1?"1 offerte":n+" offertes"}</span><span><button class="s" data-cedit="${c.id}">Bewerken</button> <button class="s del" data-cdel="${c.id}">Verwijderen</button></span></div></div>`};
   if(!clients.length)h+='<div class="dcard"><p class="dnote">Nog geen klanten. Voeg de eerste toe met “Klant toevoegen”. Je kunt categorieën toevoegen, hernoemen en verwijderen met de rechtermuisknop op “Klanten” in de zijbalk.</p></div>';
   else if(!list.length)h+='<div class="dcard"><p class="dnote">Geen klanten gevonden.</p></div>';
   else if(!curSub&&!term){
-    const groups=clientCats.map(k=>({k,l:list.filter(c=>c.cat===k)}));groups.push({k:"Zonder categorie",l:list.filter(c=>!clientCats.includes(c.cat))});
+    const groups=clientCats.map(k=>({k,l:list.filter(c=>inCat(c,k))}));groups.push({k:"Zonder categorie",l:list.filter(c=>!cCats(c).some(k=>clientCats.includes(k)))});
     groups.filter(g=>g.l.length).forEach(g=>{const op=!!term||clOpen.has(g.k);h+=`<button type="button" class="sech" data-cg="${esc(g.k)}" aria-expanded="${op}"><svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>${clientCats.includes(g.k)?cIco(g.k):""}<h3>${esc(g.k)}</h3><span class="note">${g.l.length}</span></button>${op?`<div class="cgrid">${g.l.map(card).join("")}</div>`:""}`});
   }else h+=`<div class="cgrid">${list.map(card).join("")}</div>`;
   el.innerHTML=h}
@@ -1206,9 +1208,36 @@ function makeSelect(sel){
   btn.addEventListener("blur",()=>setTimeout(()=>{if(pan&&document.activeElement!==btn)close()},120));
   const lbl=sel.closest("div")&&sel.closest("div").querySelector("label");if(lbl&&!lbl.htmlFor){}
 }
-function fillCSub(v){const subs=clientSubs[$("clCat").value]||[],k=$("clCat").value;
-  $("clSub").innerHTML='<option value="">Zonder subcategorie</option>'+subs.map(u=>`<option data-m="${clients.filter(c=>c.cat===k&&c.sub===u).length}">${esc(u)}</option>`).join("");
-  $("clSub").value=subs.includes(v)?v:"";$("clSubWrap").hidden=!subs.length}
+const cCats=c=>c.cats&&c.cats.length?c.cats:(c.cat?[c.cat]:[]);
+const cSub=(c,k)=>c.subs&&k in c.subs?c.subs[k]:(!c.cats&&k===c.cat?c.sub||"":"");
+const inCat=(c,k)=>cCats(c).includes(k),inSub=(c,k,u)=>inCat(c,k)&&cSub(c,k)===u;
+const chSub=(c,k,u,v)=>{if(inCat(c,k)&&cSub(c,k)===u){if(c.subs){if(v)c.subs[k]=v;else delete c.subs[k]}if(c.cat===k)c.sub=v}};
+const dropCat=(c,k)=>{if(c.cats){c.cats=c.cats.filter(x=>x!==k);if(c.subs)delete c.subs[k]}if(c.cat===k){c.cat=(c.cats&&c.cats[0])||"";c.sub=c.cat&&c.subs?c.subs[c.cat]||"":""}};
+const renCat=(c,k,v)=>{if(c.cats)c.cats=c.cats.map(x=>x===k?v:x);if(c.subs&&k in c.subs){c.subs[v]=c.subs[k];delete c.subs[k]}if(c.cat===k)c.cat=v};
+const catLine=c=>cCats(c).map(k=>esc(k)+(cSub(c,k)?" / "+esc(cSub(c,k)):"")).join(", ")||"Zonder categorie";
+let clSel=[],clSubSel={},cmPan=null;
+function fillCSubs(){const ks=clSel.filter(k=>(clientSubs[k]||[]).length),w=$("clSubs");
+  w.innerHTML=ks.map(k=>`<div><label>Subcategorie${clSel.length>1?" – "+esc(k):""}</label><select data-k="${esc(k)}"></select></div>`).join("");
+  w.querySelectorAll("select").forEach(sl=>{const k=sl.dataset.k,subs=clientSubs[k]||[];
+    sl.innerHTML='<option value="">Zonder subcategorie</option>'+subs.map(u=>`<option data-m="${clients.filter(c=>c!==editingClient&&inSub(c,k,u)).length}">${esc(u)}</option>`).join("");
+    sl.value=subs.includes(clSubSel[k])?clSubSel[k]:"";makeSelect(sl);sl.addEventListener("change",()=>{clSubSel[k]=sl.value})});
+  $("clSubWrap").hidden=!ks.length}
+function cmRender(){$("clCat").querySelector(".cmv").innerHTML=clSel.length?clSel.map(k=>`<span class="cchip">${esc(k)}<button type="button" data-x="${esc(k)}" aria-label="Verwijder ${esc(k)}">&times;</button></span>`).join(""):'<span class="ph">Zonder categorie</span>';
+  if(cmPan)cmPan.querySelectorAll(".csel-opt").forEach(o=>{const on=clSel.includes(o.dataset.k);o.classList.toggle("sel",on);o.setAttribute("aria-selected",on)});fillCSubs()}
+function cmClose(){if(!cmPan)return;cmPan.remove();cmPan=null;$("clCat").setAttribute("aria-expanded","false");document.removeEventListener("mousedown",cmOut,true);window.removeEventListener("resize",cmClose)}
+function cmOut(e){if(cmPan&&!cmPan.contains(e.target)&&!$("clCat").contains(e.target))cmClose()}
+function cmToggle(k){clSel=clientCats.filter(x=>x===k?!clSel.includes(k):clSel.includes(x));cmRender()}
+function cmOpen(){if(cmPan)return;const box=$("clCat"),CK='<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+  cmPan=document.createElement("div");cmPan.className="csel-pan";cmPan.setAttribute("role","listbox");cmPan.setAttribute("aria-multiselectable","true");
+  cmPan.innerHTML=clientCats.length?clientCats.map(k=>`<div class="csel-opt${clSel.includes(k)?" sel":""}" role="option" aria-selected="${clSel.includes(k)}" data-k="${esc(k)}"><span class="n">${esc(k)}</span><span class="m">${clients.filter(c=>c!==editingClient&&inCat(c,k)).length}</span>${CK}</div>`).join(""):'<div class="csel-opt mute"><span class="n">Nog geen categorieën (rechtermuisknop op “Klanten”)</span></div>';
+  $("clDlg").appendChild(cmPan);
+  const r=box.getBoundingClientRect(),h=Math.min(268,cmPan.scrollHeight+14),below=innerHeight-r.bottom-8,up=below<h&&r.top>below;
+  cmPan.style.left=r.left+"px";cmPan.style.width=r.width+"px";cmPan.style.top=(up?Math.max(8,r.top-h-4):r.bottom+4)+"px";cmPan.style.maxHeight=Math.min(268,up?r.top-12:below)+"px";
+  box.setAttribute("aria-expanded","true");cmPan.onmousedown=e=>e.preventDefault();
+  cmPan.onclick=e=>{const o=e.target.closest(".csel-opt[data-k]");if(o)cmToggle(o.dataset.k)};
+  document.addEventListener("mousedown",cmOut,true);window.addEventListener("resize",cmClose)}
+$("clCat").addEventListener("click",e=>{const x=e.target.closest("[data-x]");if(x){e.stopPropagation();cmToggle(x.dataset.x);return}cmPan?cmClose():cmOpen()});
+$("clCat").addEventListener("keydown",e=>{if(e.key==="Escape"&&cmPan){e.preventDefault();e.stopPropagation();cmClose()}else if(e.key==="Enter"||e.key===" "||e.key==="ArrowDown"){if(e.target.closest("[data-x]"))return;e.preventDefault();cmPan?cmClose():cmOpen()}else if(e.key==="Backspace"&&clSel.length&&!cmPan){cmToggle(clSel[clSel.length-1])}});
 let clLogo="";
 function showLogoPrev(){const el=$("clLogoPrev"),n=($("clName").value.trim().charAt(0)||"?").toUpperCase();
   if(clLogo){el.className="cci logo";el.innerHTML='<img alt="" src="'+clLogo+'">'}else{el.className="cci";el.textContent=n}
@@ -1227,20 +1256,19 @@ $("clLogoDel").onclick=e=>{e.stopPropagation();clLogo="";showLogoPrev()};
 $("clName").addEventListener("input",()=>{if(!clLogo)showLogoPrev()});
 function openClientForm(rec){editingClient=rec||null;$("clForm").reset();$("clMsg").textContent="";clLogo=rec&&rec.logo||"";
   $("clTitle").textContent=rec?"Klant bewerken":"Klant toevoegen";
-  $("clCat").innerHTML='<option value="">Zonder categorie</option>'+clientCats.map(k=>`<option data-m="${clients.filter(c=>c.cat===k).length}">${esc(k)}</option>`).join("");
-  $("clCat").value=rec?rec.cat:(cur===CL?curSub:"");
-  fillCSub(rec?rec.sub:(cur===CL?curCSub:""));
+  cmClose();const cs=rec?cCats(rec):(cur===CL&&curSub?[curSub]:[]);clSel=clientCats.filter(k=>cs.includes(k));
+  clSubSel=rec?{...(rec.subs||(rec.cat&&rec.sub?{[rec.cat]:rec.sub}:{}))}:(cur===CL&&curSub&&curCSub?{[curSub]:curCSub}:{});cmRender();
   if(rec){$("clName").value=rec.name;$("clPerson").value=rec.person||"";$("clPhone").value=rec.phone||"";$("clMail").value=rec.email||"";$("clAddr").value=rec.address||"";$("clNote").value=rec.notes||"";$("clTags").value=(rec.tags||[]).join(", ")}
   setCRate(rec&&rec.rating||"");showLogoPrev();$("clDlg").showModal()}
 async function saveClient(){const name=$("clName").value.trim();
   if(!name){$("clMsg").textContent="Geef de naam van de klant in.";return}
   if(clients.some(c=>c!==editingClient&&normN(c.name)===normN(name))){$("clMsg").textContent="Er bestaat al een klant met deze naam (hoofdletters, spaties en leestekens tellen niet mee).";return}
   const rec=editingClient||{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)},old=editingClient?editingClient.name:"";
-  Object.assign(rec,{name,cat:$("clCat").value,sub:(clientSubs[$("clCat").value]||[]).includes($("clSub").value)?$("clSub").value:"",person:$("clPerson").value.trim(),phone:$("clPhone").value.trim(),email:$("clMail").value.trim(),address:$("clAddr").value.trim(),notes:$("clNote").value.trim(),tags:$("clTags").value.split(",").map(t=>t.trim()).filter(Boolean),rating:cRating,logo:clLogo||undefined});
+  const cats=[...clSel],subs={};cats.forEach(k=>{const u=clSubSel[k];if(u&&(clientSubs[k]||[]).includes(u))subs[k]=u});
+  Object.assign(rec,{name,cats,subs,cat:cats[0]||"",sub:cats[0]?subs[cats[0]]||"":"",person:$("clPerson").value.trim(),phone:$("clPhone").value.trim(),email:$("clMail").value.trim(),address:$("clAddr").value.trim(),notes:$("clNote").value.trim(),tags:$("clTags").value.split(",").map(t=>t.trim()).filter(Boolean),rating:cRating,logo:clLogo||undefined});
   if(!editingClient)clients.push(rec);
   if(old&&old.trim().toLowerCase()!==name.toLowerCase()){for(const q of quotes)if((q.supplier||"").trim().toLowerCase()===old.trim().toLowerCase()){q.supplier=name;if(!dir)await put(q).catch(()=>{})}}
   saveClients();$("clDlg").close();$("q").value="";cur=CL;curSub=rec.cat||"";curCSub=rec.sub||"";csOpen.clear();if(rec.sub)csOpen.add(rec.cat);clientRating="";openCats.clear();openCats.add(CL);render()}
-$("clCat").addEventListener("change",()=>fillCSub(""));
 $("clCancel").onclick=()=>$("clDlg").close();$("clSave").onclick=saveClient;
 $("clRate").onclick=e=>{const b=e.target.closest(".rb");if(b)setCRate(b.dataset.v)};
 $("clForm").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();saveClient()}});
@@ -1250,10 +1278,10 @@ function hit(t,term){const w=term.split(",").map(x=>x.trim()).filter(Boolean);t=
 function normN(x){return (x||"").toLowerCase().replace(/[^a-z0-9]/g,"")}
 function nameMatch(a,b){a=normN(a);b=normN(b);if(!a||!b)return false;if(a===b)return true;const[sh,lo]=a.length<=b.length?[a,b]:[b,a];return sh.length>=3&&lo.startsWith(sh)}
 function clientPool(){const sub=$("fSub").value,cat=$("fCat").value;
-  for(const n of [sub,cat]){if(!n)continue;const ks=clientCats.filter(k=>nameMatch(k,n)),sm=clients.filter(c=>c.sub&&nameMatch(c.sub,n));if(ks.length||sm.length)return{list:clients.filter(c=>ks.includes(c.cat)||sm.includes(c)),label:ks.length?ks.join(", "):n}}
+  for(const n of [sub,cat]){if(!n)continue;const ks=clientCats.filter(k=>nameMatch(k,n)),sm=clients.filter(c=>[c.sub,...Object.values(c.subs||{})].some(u=>u&&nameMatch(u,n)));if(ks.length||sm.length)return{list:clients.filter(c=>cCats(c).some(x=>ks.includes(x))||sm.includes(c)),label:ks.length?ks.join(", "):n}}
   return{list:clients,label:""}}
 function showSup(){const l=$("supList"),t=$("fSup").value.trim().toLowerCase();supIdx=-1;const pool=clientPool();
-  const m=pool.list.filter(c=>!t||c.name.toLowerCase().includes(t)||(c.cat||"").toLowerCase().includes(t)||(c.person||"").toLowerCase().includes(t)).sort((a,b)=>a.name.localeCompare(b.name,"nl")).slice(0,8);
+  const m=pool.list.filter(c=>!t||c.name.toLowerCase().includes(t)||cCats(c).join(" ").toLowerCase().includes(t)||(c.person||"").toLowerCase().includes(t)).sort((a,b)=>a.name.localeCompare(b.name,"nl")).slice(0,8);
   if(!pool.list.length){if(t){l.hidden=true;return}l.innerHTML='<div class="supe">'+(pool.label?"Nog geen klanten in “"+esc(pool.label)+"”.":"Nog geen klanten.")+' Voeg ze toe via “Klanten” in de zijbalk.</div>';l.hidden=false;return}
   if(!m.length){l.hidden=true;return}
   l.innerHTML=(pool.label?`<div class="supe">Klanten uit ${esc(pool.label)}</div>`:"")+m.map(c=>`<div class="supi" data-n="${esc(c.name)}">${rateDot(c.rating)}<span class="supn">${esc(c.name)}</span><small>${esc(c.person||"")}</small></div>`).join("");l.hidden=false}
@@ -1331,7 +1359,7 @@ $("view").addEventListener("click",e=>{const r=$("view").getBoundingClientRect()
   const b=f.querySelector("button[type=submit]");if(b){b.type="button";b.onclick=go}
   f.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();go()}})});
 
-["fCat","fSub","clCat","clSub"].forEach(i=>makeSelect($(i)));
+["fCat","fSub"].forEach(i=>makeSelect($(i)));
 (async()=>{cats=loadCats();loadClients();db=await openDB();{const all=await getAll();quotes=all.filter(x=>x.kind!=="catalog");catalog=all.filter(x=>x.kind==="catalog")}
   quotes.forEach(x=>{let c=catObj(x.category);if(!c){c={name:x.category,subs:[]};cats.push(c)}if(x.subcategory&&!c.subs.includes(x.subcategory))c.subs.push(x.subcategory)});
   try{const h=db?await metaOp("readonly",s=>s.get("dir")):null;
