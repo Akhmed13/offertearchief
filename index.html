@@ -460,6 +460,30 @@ button.p:hover{background:#ffc343;border-color:#ffc343;filter:none;box-shadow:no
 .back:hover{background:var(--bg)}.back svg{flex:none;width:18px;height:18px}.back span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #backP{display:none}@media(max-width:1199px){#backP{display:inline-flex;align-self:flex-start;flex:none;margin:-10px 0 -4px -10px}#backP:hover{background:rgba(127,140,155,.18)}}
 .igh{grid-column:1/-1;margin:12px 0 2px;font:600 14px Barlow,sans-serif;color:var(--mute)}.igh:first-child{margin-top:0}.ib span{overflow-wrap:anywhere;text-align:center;line-height:1.2}#ico .igrid{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));max-height:50vh;height:50vh;align-content:start}
+/* ---------- home: dashboard ---------- */
+#side.home{width:88px;grid-template-columns:88px}#side.home #sec{display:none}
+#rail .st{margin-top:auto}#rail .st svg{width:20px;height:20px}
+main.home{--d1:#2b4f68;--h:#fff;background:#e9edf1;display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,360px) auto;align-content:start;gap:20px 14px}
+main.home>*{grid-column:1/-1;margin:0}
+main.home .top{display:contents}main.home .top h2{grid-column:1;grid-row:1;margin:0;align-self:center}main.home .top h2 small{display:block;margin-top:2px;font-size:16px;font-weight:400;letter-spacing:0;color:#4b5764}main.home .top h2 small::first-letter{text-transform:uppercase}
+main.home .srch{grid-column:2;grid-row:1;background:var(--h);align-self:center}main.home #addBtn{grid-column:3;grid-row:1;align-self:center;min-height:46px}
+main.home>p.note{display:none}main.home #wrap{background:var(--h);border-radius:12px;padding:20px 12px 8px}
+.dx{display:flex;flex-direction:column;gap:20px;min-width:0}
+.dcx{background:var(--h);border-radius:12px;padding:20px 22px;min-width:0}.dcx h3{margin:0 0 14px;font:700 18px/1.3 Barlow,sans-serif}
+.dks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.dk{display:flex;flex-direction:column;gap:4px;min-width:0;padding:20px 22px;border:0;border-radius:12px;background:var(--h);color:var(--ink);font:inherit;font-size:16px;text-align:left;cursor:pointer;transition:box-shadow .12s}
+.dk:hover{box-shadow:0 2px 12px rgba(23,32,42,.13)}.dk span{color:#55616e;font-weight:500}.dk b{font-size:clamp(24px,2.3vw,34px);line-height:1.15;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}.dk small{font-size:15px;color:#55616e}.dk small.w{color:#9a4a00;font-weight:600}.dk small.g{color:var(--good);font-weight:600}
+.d2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:16px}
+.dbar{display:flex;gap:18px;height:216px}.dbar div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}.dbar span{font-weight:600}.dbar i{width:100%;max-width:64px;min-height:3px;border-radius:5px 5px 0 0;background:#3f7391}.dbar em{font-style:normal;color:#55616e}.dbar .now i{background:#f5b324}.dbar .now em{color:var(--ink);font-weight:600}
+.ddo{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}.ddo svg{flex:0 0 180px;width:180px;height:180px}.ddo svg text{fill:var(--ink);text-anchor:middle;font-family:Barlow,sans-serif}.ddl{flex:1 1 180px;min-width:0}
+.ddl button,.ddl p{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;margin:0;padding:4px 0;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;text-align:left}.ddl button{cursor:pointer}.ddl button:hover span{text-decoration:underline;text-underline-offset:3px}.ddl i{flex:none;width:12px;height:12px;border-radius:3px}.ddl span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ddl b{font-weight:600}
+.dtw{overflow-x:auto}.dt5{min-width:600px}.dt5 th{padding:0 10px 10px 0;font-size:14px}.dt5 td{padding:12px 10px 12px 0;font-size:16px}.dt5 .r{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}.dt5 td.r{font-weight:600;white-space:nowrap}.dt5 tbody tr{cursor:pointer}.dt5 tbody tr:hover .rowb{text-decoration:underline;text-underline-offset:3px}
+.dno{margin:0;color:#55616e}
+.dban{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px 22px;border-radius:12px;background:#fdf0cf;color:#17202a}.dban span{flex:1 1 260px}.dban button{min-height:42px;padding:0 18px;border:0;border-radius:9px;background:#17202a;color:#fff;font:600 16px Barlow,sans-serif;cursor:pointer}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) main.home{--d1:#e3ecf2;--h:#1e262e;background:#12171d}:root:not([data-theme="light"]) :is(main.home .top h2 small,.dk span,.dk small,.dbar em,.dno){color:#b7c1cc}:root:not([data-theme="light"]) .dk small.w{color:#f5b324}:root:not([data-theme="light"]) .dk small.g{color:var(--good)}:root:not([data-theme="light"]) .dbar i{background:#6fa3c2}:root:not([data-theme="light"]) .dbar .now i{background:#f5b324}:root:not([data-theme="light"]) :is(.dbar .now em){color:var(--ink)}:root:not([data-theme="light"]) .dk:hover{background:#26303a}}
+@media(max-width:1060px){.dks{grid-template-columns:repeat(2,minmax(0,1fr))}.d2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){#side.home{width:78px;grid-template-columns:78px}}
+@media(max-width:760px){aside#side.home{width:auto}#rail .st{margin-top:0}main.home{grid-template-columns:minmax(0,1fr) auto;gap:14px}main.home .srch{grid-column:1/-1;grid-row:2}main.home #addBtn{grid-column:2;padding:0 14px;font-size:15px}.dks{gap:10px}.dk,.dcx{padding:16px}.dk b{font-size:24px}.dbar{gap:8px;height:180px}}
 </style>
 </head>
 <body>
@@ -725,7 +749,7 @@ function renderCats(){
   if(sec!==secWas){secWas=sec;$("secQ").value=""}
   $("side").classList.toggle("home",sec==="All");
   $("rail").innerHTML='<svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14 14 5.500 24 14" fill="none" stroke="#f5b324" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.500 15.500 14 10l6.500 5.500V24h-13z" fill="#eef2f6"/></svg>'+
-    [["All","Home",HOUSE],[PR,"Prijzen",svgI("tag")],[CL,"Klanten",svgI("users")],[CT,"Catalogus",BOOK],[PJ,"Projecten",svgI("folder")]].map(([c,n,i])=>`<button type="button" class="rl${sec===c?" on":""}" data-r="${c}"${sec===c?' aria-current="page"':""}>${i}${n}</button>`).join("");
+    [["All","Home",HOUSE],[PR,"Prijzen",svgI("tag")],[CL,"Klanten",svgI("users")],[CT,"Catalogus",BOOK],[PJ,"Projecten",svgI("folder")]].map(([c,n,i])=>`<button type="button" class="rl${sec===c?" on":""}" data-r="${c}"${sec===c?' aria-current="page"':""}>${i}${n}</button>`).join("")+(sec==="All"?'<button type="button" class="rl st" data-st="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.500" rx="7.500" ry="3"/><path d="M4.500 5.500v13c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3v-13M4.500 12c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3"/></svg>Opslag</button>':"");
   $("appTitle").hidden=sec!=="All";$("secT").hidden=sec==="All";$("secT").textContent=T[sec]||"";
   $("secAdd").hidden=sec!==PR&&sec!==CL;$("secQ").hidden=sec==="All";
   $("secQ").placeholder=sec===PJ?"Zoek een project":sec===CT?"Zoek een leverancier":"Zoek een categorie";$("secQ").setAttribute("aria-label",$("secQ").placeholder);
@@ -733,11 +757,8 @@ function renderCats(){
   const row=(on,attr,ic,name,sub,ct)=>`<button type="button" class="cat${on?" on":""}" ${attr}>${ic?`<span class="ic">${ic}</span>`:""}<span class="nm">${esc(name)}${sub?`<small>${esc(sub)}</small>`:""}</span>${ct===""?"":`<span class="ct">${ct}</span>`}</button>`;
   const subr=(on,attr,name,ct)=>`<button type="button" class="cat sub${on?" on":""}" ${attr}><span class="nm">${esc(name)}</span><span class="ct">${ct}</span></button>`;
   let h="";
-  if(sec==="All"){
-    const r=quotes.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,8);
-    h=r.length?'<p class="hintx">Laatst ontvangen</p>'+r.map(x=>row(false,`data-q="${esc(x.id)}"`,"",x.supplier,[money(x.amount),dShort(x.date)].filter(v=>v&&v!=="–").join(", "),"")).join(""):'<p class="hintx">Je nieuwste offertes verschijnen hier.</p>';
-  }else if(sec===PR){
-    if(!f)h+=row(cur===PR,`data-c="${PR}" data-k="prices"`,GRID,"Alle categorieën","",quotes.length);
+  if(sec===PR){
+    if(!f)h+=row(cur===PR&&!todo,`data-c="${PR}" data-k="prices"`,GRID,"Alle categorieën","",quotes.length);
     cats.filter(c=>ok(c.name,...c.subs)).forEach(c=>{const n=quotes.filter(x=>x.category===c.name).length,op=openCats.has(c.name)||!!f,on=cur===c.name&&!curSub;
       h+=row(on,`data-c="${esc(c.name)}" draggable="true" aria-expanded="${op}"`,cSvg(iconId(c)),c.name,on?nOff(n):"",on?"":n);
       if(op)c.subs.filter(u=>ok(u,c.name)).forEach(u=>{h+=subr(cur===c.name&&curSub===u,`data-c="${esc(c.name)}" data-s="${esc(u)}"`,u,quotes.filter(x=>x.category===c.name&&x.subcategory===u).length)})});
@@ -762,60 +783,58 @@ function renderCats(){
   const st=$("cats").scrollTop;$("cats").innerHTML=h;$("cats").scrollTop=st;
   const fc=$("fCat").value;$("fCat").innerHTML=cats.map(c=>`<option>${esc(c.name)}</option>`).join("");if(fc&&catObj(fc))$("fCat").value=fc}
 $("secQ").oninput=renderCats;
-$("rail").onclick=e=>{const b=e.target.closest(".rl");if(!b)return;cur=b.dataset.r;curSub="";curCSub="";pjCur=null;ctCur=null;cpOn=false;backC=null;openCats.clear();csOpen.clear();$("secQ").value="";$("q").value="";paneOn=false;render()};
-$("rail").oncontextmenu=e=>{const b=e.target.closest(".rl");if(!b||(b.dataset.r!==PR&&b.dataset.r!==CL))return;showCtx(e,b.dataset.r,"",b.dataset.r===PR?"prices":"root")};
+$("rail").onclick=e=>{const b=e.target.closest(".rl");if(!b)return;todo=null;if(b.dataset.st){cur=PR;curSub="";$("q").value="";if($("storeBody").hidden)$("storeTg").click();render();return}cur=b.dataset.r;curSub="";curCSub="";pjCur=null;ctCur=null;cpOn=false;backC=null;openCats.clear();csOpen.clear();$("secQ").value="";$("q").value="";paneOn=false;render()};
+$("rail").ondblclick=e=>{if(e.target.closest(".mark"))changeTitle()};
+$("rail").oncontextmenu=e=>{if(e.target.closest(".mark")){changeTitle(e);return}const b=e.target.closest(".rl");if(!b||(b.dataset.r!==PR&&b.dataset.r!==CL))return;showCtx(e,b.dataset.r,"",b.dataset.r===PR?"prices":"root")};
 $("secAdd").onclick=async()=>{if(!await guard())return;cur===CL?addClientCat():addMainCat()};
 function fillSubs(sel){const c=catObj($("fCat").value);$("fSub").innerHTML='<option value="">Geen</option>'+(c?c.subs:[]).map(s=>`<option>${esc(s)}</option>`).join("");$("fSub").value=sel||""}
 const MONTHS=["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"];
 function by4(t){const w=String(t||"").trim().split(/\s+/).filter(Boolean),r=[];for(let i=0;i<w.length;i+=4)r.push(esc(w.slice(i,i+4).join(" ")));return r.join("<br>")}
 function tagRows(a,attr){const r=[];for(let i=0;i<a.length;i+=4)r.push('<div class="trow">'+a.slice(i,i+4).map(t=>`<button type="button" class="tag" ${attr}="${esc(t)}">${esc(t)}</button>`).join("")+"</div>");return r.join("")}
 function greeting(){const h=new Date().getHours();return h<6?"Goedenacht":h<12?"Goedemorgen":h<18?"Goedemiddag":"Goedenavond"}
+let todo=null;
+const leeg=v=>v===""||v==null,mist=x=>[leeg(x.amount)&&"bedrag",!(x.project||"").trim()&&"project",!x.blob&&!x.path&&"bestand"].filter(Boolean),TODO={any:["Nog aan te vullen",x=>mist(x).length>0]};
 function renderDash(){
-  const d=$("dash"),now=new Date(),ym=x=>x.date?x.date.slice(0,7):"";
-  const key=(y,m)=>y+"-"+String(m+1).padStart(2,"0");
-  const thisM=key(now.getFullYear(),now.getMonth());
-  const n=quotes.length,month=quotes.filter(x=>ym(x)===thisM).length;
-  const noAmt=quotes.filter(x=>x.amount===""||x.amount==null).length;
-  const empty=cats.filter(c=>!quotes.some(x=>x.category===c.name)).length;
-  const kpi=(icon,col,l,v,sub)=>`<div class="kpi" style="--k:${col}"><span class="ki">${svgI(icon)}</span><div><b>${v}</b><small>${l}</small><span>${sub}</span></div></div>`;
-    const day=now.toLocaleDateString("nl-BE",{weekday:"long",day:"numeric",month:"long"});
-  const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  const rc={good:0,avg:0,bad:0,none:0};clients.forEach(c=>rc[c.rating&&RATES[c.rating]?c.rating:"none"]++);
-  const nc=clients.length,usedCats=cats.length-empty;
-  const pChips=cats.map(c=>`<button class="chip" style="--c:${catCol(c.name)}" data-c="${esc(c.name)}">${cSvg(iconId(c))}${esc(c.name)} <b>${quotes.filter(x=>x.category===c.name).length}</b></button>`).join("")||'<span class="note">Voeg een categorie toe met het plusje bij Prijzen.</span>';
-  const cChips=clientCats.map(k=>`<button class="chip" data-go="clients" data-s="${esc(k)}">${cIco(k)}${esc(k)} <b>${clients.filter(x=>inCat(x,k)).length}</b></button>`).join("");
-  const rbar=nc?`<div class="rbar" title="Beoordeling van je klanten">${["good","avg","bad"].filter(k=>rc[k]).map(k=>`<i style="width:${rc[k]/nc*100}%;background:${RATES[k][1]}"></i>`).join("")}${rc.none?`<i style="width:${rc.none/nc*100}%;background:var(--line)"></i>`:""}</div><div class="rleg">${["good","avg","bad"].map(k=>`<span><i class="rdot" style="--r:${RATES[k][1]}"></i>${RATES[k][0]} ${rc[k]}</span>`).join("")}${rc.none?`<span>Niet beoordeeld ${rc.none}</span>`:""}</div>`:'<p class="dnote">Nog geen klanten toegevoegd.</p>';
-  let h=`<div class="welcome"><p>${esc(day)} · ${n===1?"1 offerte":n+" offertes"} in het archief</p><div class="qa"><button class="s" data-act="client">Klant toevoegen</button></div></div>
-  <div class="hubs"><div class="hub" style="--k:hsl(205 62% 46%)"><button class="hubm" data-go="prices"><span class="hi">${svgI("tag")}</span><span class="ht"><strong>Prijzen</strong><small>${n===1?"1 offerte":n+" offertes"} in ${cats.length===1?"1 categorie":cats.length+" categorieën"}</small></span><span class="go">${arrow}</span></button><div class="chips cap" tabindex="0" aria-label="Categorieën in Prijzen">${pChips}</div></div>
-  <div class="hub" style="--k:hsl(160 55% 38%)"><button class="hubm" data-go="clients"><span class="hi">${svgI("users")}</span><span class="ht"><strong>Klanten</strong><small>${nc===1?"1 klant":nc+" klanten"} in ${clientCats.length===1?"1 categorie":clientCats.length+" categorieën"}</small></span><span class="go">${arrow}</span></button>${rbar}${cChips?`<div class="chips cap" tabindex="0" aria-label="Klantcategorieën">${cChips}</div>`:""}</div></div>
-  <div class="kpis">${kpi("doc","hsl(205 62% 46%)","Offertes",n,n?"in "+usedCats+(usedCats===1?" categorie":" categorieën"):"nog geen offertes")}${kpi("calendar","hsl(160 55% 38%)","Deze maand",month,MONTHS[now.getMonth()]+" "+now.getFullYear())}${kpi("euro",noAmt?"hsl(32 88% 46%)":"hsl(160 55% 38%)","Zonder bedrag",noAmt,noAmt?"vul het bedrag aan":"alles ingevuld")}${kpi("users","hsl(265 45% 54%)","Klanten",nc,nc?rc.good+" goed · "+rc.bad+" slecht":"nog geen klanten")}</div>`;
-  if(!n){h+='<div class="dcard" style="margin-bottom:24px"><p class="dnote">Voeg je eerste offerte toe met “Offerte toevoegen”. Hier verschijnen dan overzichten van je offertes.</p></div>'}
-  else{
-    const per=cats.map(c=>({c,k:quotes.filter(x=>x.category===c.name).length})).filter(r=>r.k).sort((a,b)=>b.k-a.k),mx=Math.max(...per.map(r=>r.k));
-    const bars=per.map(r=>`<button class="hb" style="--c:${catCol(r.c.name)}" data-c="${esc(r.c.name)}" title="${esc(r.c.name)}: ${r.k} ${r.k===1?"offerte":"offertes"}"><span class="l">${cSvg(iconId(r.c))}<em>${esc(r.c.name)}</em></span><span class="t"><i style="width:${r.k/mx*100}%"></i></span><span class="v">${r.k}</span></button>`).join("");
-    const ms=[];for(let i=5;i>=0;i--){const dt=new Date(now.getFullYear(),now.getMonth()-i,1);ms.push({k:key(dt.getFullYear(),dt.getMonth()),l:MONTHS[dt.getMonth()],now:i===0})}
-    ms.forEach(m=>m.n=quotes.filter(x=>ym(x)===m.k).length);const mm=Math.max(2,...ms.map(m=>m.n));
-    const cols=ms.map(m=>`<div class="col${m.now?" now":""}" title="${m.l}: ${m.n} ${m.n===1?"offerte":"offertes"}"><span class="n">${m.n||""}</span><span class="bar" style="height:${m.n/mm*80}%"></span></div>`).join("");
-    const mlab=ms.map(m=>`<span class="${m.now?"now":""}">${m.l}</span>`).join("");
-    h+=`<div class="dgrid"><div class="dcard"><div class="dh"><h3>Offertes per categorie</h3><p>Verdeling van al je offertes</p></div>${bars}</div><div class="dcard"><div class="dh"><h3>Ontvangen per maand</h3><p>De laatste zes maanden</p></div><div class="plot"><div class="cols">${cols}</div></div><div class="mlab">${mlab}</div></div></div>`;
-  }
-  d.innerHTML=h}
+  const now=new Date(),n=quotes.length,mk=x=>(x.date||"").slice(0,7),key=(y,m)=>y+"-"+String(m+1).padStart(2,"0"),dm=quotes.filter(x=>mk(x)===key(now.getFullYear(),now.getMonth())).length;
+  $("title").innerHTML=esc(greeting())+"<small>"+esc(now.toLocaleDateString("nl-BE",{weekday:"long",day:"numeric",month:"long"}))+"</small>";
+  const gs=projGroups().filter(g=>g.k),pl=gs.map(projLines),tot=pl.reduce((a,l)=>a+projTot(l).lo,0),one=pl.filter(l=>l.every(y=>y.qs.length===1)).length,inc=quotes.filter(TODO.any[1]).length;
+  const k=(go,l,v,sub,c)=>`<button type="button" class="dk" ${go}><span>${l}</span><b>${v}</b><small${c?` class="${c}"`:""}>${sub}</small></button>`;
+  let h=pending&&!dir?`<div class="dban"><span>Je map “${esc(pending.name)}” is nog niet verbonden. Verbind ze opnieuw om je offertes te zien.</span><button type="button" data-act="dir">Map verbinden</button></div>`:"";
+  h+=`<div class="dks">${k('data-go="prices"',"Offertes",n,dm+" deze maand")}${k('data-go="pj"',"Projecten",gs.length,!gs.length?"nog geen project ingevuld":one?one+" zonder tweede prijs":"overal te vergelijken")}${k('data-go="pj"',"Laagste totaal","€ "+Math.round(tot).toLocaleString("nl-BE"),"over alle projecten")}${k(inc?'data-todo="any"':'data-go="prices"',"Nog aan te vullen",inc,inc?"bekijk de offertes":n?"alles is ingevuld":"nog geen offertes",inc?"w":n?"g":"")}</div>`;
+  const ms=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1),q=key(d.getFullYear(),d.getMonth());ms.push({l:MONTHS[d.getMonth()],now:!i,n:quotes.filter(x=>mk(x)===q).length})}
+  const mm=Math.max(3,...ms.map(m=>m.n));
+  const bar=`<div class="dbar" role="img" aria-label="Ontvangen offertes per maand: ${ms.map(m=>m.l+" "+m.n).join(", ")}">${ms.map(m=>`<div${m.now?' class="now"':""}><span>${m.n}</span><i style="height:${Math.round(m.n/mm*72)}%"></i><em>${m.l}</em></div>`).join("")}</div>`;
+  const all=cats.map(c=>({c:c.name,n:quotes.filter(x=>x.category===c.name).length})).filter(r=>r.n).sort((a,b)=>b.n-a.n),top=all.slice(0,all.length>6?5:6),rest=all.slice(top.length);
+  if(rest.length)top.push({c:"",n:rest.reduce((a,r)=>a+r.n,0)});
+  const CL6=["var(--d1)","#4f86a6","#8fb7cd","#f5b324","#b98a5e","#c3ccd5"],R=80,O=2*Math.PI*R,sum=top.reduce((a,r)=>a+r.n,0);let o=0;
+  const arcs=top.map((r,i)=>{const l=O*r.n/sum,a=`<circle cx="100" cy="100" r="${R}" fill="none" style="stroke:${CL6[i]}" stroke-width="30" stroke-dasharray="${Math.max(top.length>1?l-3:l,.5).toFixed(1)} ${O.toFixed(1)}" stroke-dashoffset="${(-o).toFixed(1)}" transform="rotate(-90 100 100)"/>`;o+=l;return a}).join("");
+  const don=sum?`<div class="ddo"><svg viewBox="0 0 200 200" role="img" aria-label="${esc(nOff(sum))} verdeeld over ${all.length===1?"1 categorie":all.length+" categorieën"}">${arcs}<text x="100" y="105" font-size="40" font-weight="700">${sum}</text><text x="100" y="127" font-size="16">${sum===1?"offerte":"offertes"}</text></svg><div class="ddl">${top.map((r,i)=>r.c?`<button type="button" data-c="${esc(r.c)}"><i style="background:${CL6[i]}"></i><span>${esc(r.c)}</span><b>${r.n}</b></button>`:`<p><i style="background:${CL6[i]}"></i><span>Andere categorieën</span><b>${r.n}</b></p>`).join("")}</div></div>`:'<p class="dno">Hier komt de verdeling zodra je een offerte toevoegt.</p>';
+  const rec=quotes.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,5);
+  h+=`<div class="d2"><section class="dcx"><h3>Ontvangen per maand</h3>${bar}</section><section class="dcx"><h3>Per categorie</h3>${don}</section></div>
+  <section class="dcx"><h3>Laatst ontvangen</h3>${rec.length?`<div class="dtw"><table class="dt5"><thead><tr><th>Leverancier</th><th>Project</th><th>Categorie</th><th>Ontvangen</th><th class="r">Bedrag</th></tr></thead><tbody>${rec.map(x=>`<tr data-q="${esc(x.id)}"><td><button type="button" class="rowb">${esc(x.supplier)}</button></td><td>${esc((x.project||"").trim())||"–"}</td><td>${esc(x.category)}</td><td>${dShort(x.date)||"–"}</td><td class="r">${money(x.amount)}</td></tr>`).join("")}</tbody></table></div>`:'<p class="dno">Nog geen offertes. Sleep een pdf of Excel in dit venster, of klik op “Offerte toevoegen”.</p>'}</section>`;
+  $("dash").innerHTML=h}
 $("dash").onclick=e=>{
-  const a=e.target.closest("button[data-act]");if(a){if(a.dataset.act==="quote")$("addBtn").click();else(async()=>{if(await guard())openClientForm()})();return}
-  const g=e.target.closest("button[data-go]");if(g){$("q").value="";openCats.clear();
-    if(g.dataset.go==="prices"){pricesOpen=true;cur=PR;curSub=""}else{pricesOpen=false;cur=CL;curSub=g.dataset.s||"";curCSub="";clientRating="";openCats.add(CL)}render();return}
-  const b=e.target.closest("button[data-c]");if(!b)return;pricesOpen=true;cur=b.dataset.c;curSub=b.dataset.s||"";$("q").value="";openCats.clear();openCats.add(cur);render()};
+  const b=e.target.closest("button"),r=e.target.closest("tr[data-q]");if(!b&&!r)return;const d=r?r.dataset:b.dataset;
+  if(d.act==="dir"){$("pickDir").click();return}
+  $("q").value="";openCats.clear();csOpen.clear();curSub="";curCSub="";paneOn=false;
+  if(d.q){const x=quotes.find(y=>y.id===d.q);if(!x)return;cur=x.category;openCats.add(cur);selId=x.id;paneOn=true}
+  else if(d.todo){todo=d.todo;cur=PR}
+  else if(d.go==="pj"){cur=PJ;pjCur=null}
+  else if(d.go==="prices")cur=PR;
+  else if(d.c){cur=d.c;openCats.add(cur)}else return;
+  render()};
 function render(){
+  if(cur!==PR)todo=null;document.querySelector("main").classList.toggle("home",cur==="All");$("dash").className="dx";
   renderCats();renderPane(null,true);if(cur!==CL)$("cpane").hidden=true;drawBack();
   $("clients").hidden=cur!==CL;$("projects").hidden=cur!==PJ;$("catalog").hidden=cur!==CT;
   $("addBtn").textContent=cur===CL?"Klant toevoegen":cur===CT?"Catalogus toevoegen":"Offerte toevoegen";
-  $("q").placeholder=cur===CL?"Zoek klanten (a, b)":cur===PJ?"Zoek project of leverancier":cur===CT?"Zoek in catalogus":"Zoek leverancier, project of woord in pdf en Excel";
+  $("q").placeholder=cur===CL?"Zoek klanten (a, b)":cur===PJ?"Zoek project of leverancier":cur===CT?"Zoek in catalogus":cur==="All"?"Zoek leverancier, project of woord":"Zoek leverancier, project of woord in pdf en Excel";
   if(cur===CT){$("wrap").hidden=true;$("overview").hidden=true;$("dash").hidden=true;{const x=ctCur&&catalog.find(y=>(normN(y.supplier)||y.supplier.toLowerCase())===ctCur);$("title").textContent=x&&!$("q").value.trim()?x.supplier:"Catalogus"}renderCatalog();return}
   if(cur===PJ){$("wrap").hidden=true;$("overview").hidden=true;$("dash").hidden=true;{const g=pjCur&&projGroups().find(x=>x.k===pjCur);$("title").textContent=g&&!$("q").value.trim()?g.name:"Projecten"}renderProjects();return}
   if(cur===CL){$("wrap").hidden=true;$("overview").hidden=true;$("dash").hidden=true;renderClients();return}
   const term=$("q").value.toLowerCase();
-  const ov=(cur==="All"||cur===PR)&&!term,isPr=cur===PR;
-  $("title").textContent=ov?(isPr?"Prijzen":greeting()):(term?"Zoekresultaten":cur+(curSub?" / "+curSub:""));
+  const td=!term&&todo?TODO[todo]:null,ov=(cur==="All"||cur===PR)&&!term&&!td,isPr=cur===PR;
+  $("title").textContent=ov?(isPr?"Prijzen":greeting()):(term?"Zoekresultaten":td?td[0]:cur+(curSub?" / "+curSub:""));
   $("wrap").hidden=ov;$("overview").hidden=!ov||!isPr;$("dash").hidden=!ov||isPr;
   if(ov){renderPane(null);
     if(!isPr)renderDash();
@@ -823,7 +842,7 @@ function render(){
       return `<div class="ovc" style="--c:${catCol(c.name)}"><button class="ovh" data-c="${esc(c.name)}"><span class="ovi">${ico(c)}</span><span class="ovt"><strong>${esc(c.name)}</strong><small>${n===1?"1 offerte":n+" offertes"}${m?" · "+m+(m===1?" subcategorie":" subcategorieën"):""}</small></span><span class="ovn${n?"":" z"}">${n}</span></button>${m?`<div class="ovs">${c.subs.map(s=>`<button class="tag" data-c="${esc(c.name)}" data-s="${esc(s)}">${esc(s)} · ${quotes.filter(x=>x.category===c.name&&x.subcategory===s).length}</button>`).join("")}</div>`:""}</div>`}).join(""):'<p class="note">Nog geen categorieën. Voeg er een toe met het plusje bij Prijzen.</p>';
     return;
   }
-  let list=quotes.filter(x=>(term||((cur==="All"||x.category===cur)&&(!curSub||x.subcategory===curSub)))&&(!term||hit([x.supplier,x.project,x.notes,x.category,x.subcategory,(x.tags||[]).join(" "),x.text||""].join(" "),term)));
+  let list=quotes.filter(x=>(td?td[1](x):term||((cur==="All"||x.category===cur)&&(!curSub||x.subcategory===curSub)))&&(!term||hit([x.supplier,x.project,x.notes,x.category,x.subcategory,(x.tags||[]).join(" "),x.text||""].join(" "),term)));
   if(sortKey){
     const val=x=>sortKey==="amount"?(x.amount===""||x.amount==null?null:x.amount):(x.date||null);
     list.sort((a,b)=>{const p=val(a),q=val(b);if(p===null&&q===null)return 0;if(p===null)return 1;if(q===null)return -1;return (p<q?-1:p>q?1:0)*sortDir});
@@ -833,15 +852,15 @@ function render(){
   $("thAmt").classList.toggle("on",sortKey==="amount");$("thDate").classList.toggle("on",sortKey==="date");
   const lowest={},gk=x=>x.category+"|"+(x.subcategory||"");
   quotes.forEach(x=>{if(x.amount!==""&&x.amount!=null&&(lowest[gk(x)]==null||x.amount<lowest[gk(x)]))lowest[gk(x)]=x.amount});
-  const showCat=cur==="All"||!!term;const inPdf=x=>!!term&&!!x.text&&!hit([x.supplier,x.project,x.notes,x.category,x.subcategory,(x.tags||[]).join(" ")].join(" "),term);
+  const showCat=cur==="All"||!!term||!!td;const inPdf=x=>!!term&&!!x.text&&!hit([x.supplier,x.project,x.notes,x.category,x.subcategory,(x.tags||[]).join(" ")].join(" "),term);
   const wide=WIDE.matches;if(!list.some(x=>x.id===selId)){selId=wide&&list.length?list[0].id:null;if(!wide)paneOn=false}
   const act=wide||paneOn?selId:null,cnt={};quotes.forEach(y=>{if(y.amount!==""&&y.amount!=null)cnt[gk(y)]=(cnt[gk(y)]||0)+1});
   $("rows").innerHTML=list.map(x=>{const has=x.amount!==""&&x.amount!=null,lo=lowest[gk(x)],many=has&&cnt[gk(x)]>1;return `<tr data-id="${esc(x.id)}"${x.id===act?' class="sel"':""}>
-   <td>${(()=>{const c=clientByName(x.supplier);return c?(rateDot(c.rating)||'<i class="rdot" style="--r:var(--line)" title="Klant zonder beoordeling"></i>'):'<i class="rdot" style="--r:var(--line)" title="Niet in je klantenlijst, of de naam komt niet overeen"></i>'})()}<button type="button" class="rowb"${x.id===act?' aria-current="true"':""}>${esc(x.supplier)}</button>${isXl(x.fileName)?`<span class="ftype">${esc((x.fileName.match(/\.(\w+)$/)||["","xls"])[1].toUpperCase())}</span>`:""}${showCat?`<div class="note">${esc(x.category)}${x.subcategory?" / "+esc(x.subcategory):""}</div>`:!curSub&&x.subcategory?`<div class="note">${esc(x.subcategory)}</div>`:""}${x.notes?`<div class="note clip" tabindex="0">${by4(x.notes)}</div>`:""}${(x.tags||[]).length?`<div class="tags">${tagRows(x.tags,"data-tag")}</div>`:""}${inPdf(x)?'<div class="note" style="color:var(--good);font-weight:600">Gevonden in het bestand</div>':""}</td>
+   <td>${(()=>{const c=clientByName(x.supplier);return c?(rateDot(c.rating)||'<i class="rdot" style="--r:var(--line)" title="Klant zonder beoordeling"></i>'):'<i class="rdot" style="--r:var(--line)" title="Niet in je klantenlijst, of de naam komt niet overeen"></i>'})()}<button type="button" class="rowb"${x.id===act?' aria-current="true"':""}>${esc(x.supplier)}</button>${isXl(x.fileName)?`<span class="ftype">${esc((x.fileName.match(/\.(\w+)$/)||["","xls"])[1].toUpperCase())}</span>`:""}${showCat?`<div class="note">${esc(x.category)}${x.subcategory?" / "+esc(x.subcategory):""}</div>`:!curSub&&x.subcategory?`<div class="note">${esc(x.subcategory)}</div>`:""}${x.notes?`<div class="note clip" tabindex="0">${by4(x.notes)}</div>`:""}${(x.tags||[]).length?`<div class="tags">${tagRows(x.tags,"data-tag")}</div>`:""}${td?`<div class="note" style="color:var(--ink);font-weight:600">Mist: ${mist(x).join(", ")}</div>`:""}${inPdf(x)?'<div class="note" style="color:var(--good);font-weight:600">Gevonden in het bestand</div>':""}</td>
    <td><div class="clip" tabindex="0">${by4(x.project)||"–"}</div></td>
    <td class="dt">${dShort(x.date)||"–"}</td>
    <td class="amt"><b>${money(x.amount)}</b>${many?(x.amount===lo?'<small class="lo">Laagste</small>':`<small>+ ${money(x.amount-lo)}</small>`):""}</td></tr>`}).join("");
-  $("empty").hidden=list.length>0;
+  $("empty").hidden=list.length>0;$("empty").textContent=td?"Klaar, hier hoef je niets meer aan te vullen.":term?"Niets gevonden. Probeer een ander woord.":"Hier staan nog geen offertes. Voeg de eerste pdf of Excel toe met “Offerte toevoegen”.";
   renderPane(list.find(x=>x.id===act)||null);
 }
 
@@ -919,7 +938,7 @@ $("cats").addEventListener("drop",async e=>{const d=cDropInfo(e);if(!d)return;e.
   const from=clientCats.indexOf(dn);if(from<0)return;
   clientCats.splice(from,1);let to=clientCats.indexOf(d.s);if(to<0)to=clientCats.length;if(d.after)to++;
   clientCats.splice(to,0,dn);saveClients();render()});
-$("cats").onclick=e=>{const b=e.target.closest(".cat");if(!b)return;$("q").value="";paneOn=false;cpOn=false;backC=null;
+$("cats").onclick=e=>{const b=e.target.closest(".cat");if(!b)return;todo=null;$("q").value="";paneOn=false;cpOn=false;backC=null;
   if(b.dataset.q){const x=quotes.find(y=>y.id===b.dataset.q);if(!x)return;cur=x.category;curSub="";openCats.clear();openCats.add(cur);selId=x.id;paneOn=true;render();return}
   const c=b.dataset.c,s=b.dataset.s||"";
   if(c===PJ){pjCur=b.dataset.p||null;render();return}
@@ -1165,9 +1184,11 @@ $("fFile").addEventListener("change",autoFill);
   addEventListener("drop",async e=>{if(!has(e))return;e.preventDefault();n=0;document.body.classList.remove("dropping");
     const f=[...e.dataTransfer.files].find(x=>EXT.test(x.name));if(!f)return;
     if(cur===CT||$("cdlg").open){catDrop(f);return}
-    if(document.querySelector("dialog[open]")&&!$("dlg").open)return;
-    if(!$("dlg").open){if(!await guard())return;if(!cats.length){await ask("Voeg eerst een categorie toe.");return}if(cur===CL)cur="All";openForm()}
-    const dt=new DataTransfer();dt.items.add(f);$("fFile").files=dt.files;autoFill()})})();
+    takeFile(f)})})();
+async function takeFile(f){
+  if(document.querySelector("dialog[open]")&&!$("dlg").open)return;
+  if(!$("dlg").open){if(!await guard())return;if(!cats.length){await ask("Voeg eerst een categorie toe.");return}if(cur===CL)cur="All";openForm()}
+  const dt=new DataTransfer();dt.items.add(f);$("fFile").files=dt.files;autoFill()}
 
 /* ---------- Projecten ---------- */
 let pjSel=null,pjOpen=new Set();
@@ -1521,7 +1542,7 @@ $("form").onsubmit=async e=>{
     const i=quotes.findIndex(x=>x.id===rec.id);i>=0?quotes[i]=rec:quotes.push(rec);
     if(dir)await saveIndex();
   }catch(err){$("msg").textContent="Opslaan mislukt. Controleer of de map nog beschikbaar is of dat de browseropslag niet vol is.";return}
-  $("dlg").close();$("q").value="";cur=rec.category;curSub=rec.subcategory||"";openCats.clear();openCats.add(cur);selId=rec.id;render();
+  $("dlg").close();$("q").value="";openCats.clear();if(todo){cur=PR;curSub=""}else{cur=rec.category;curSub=rec.subcategory||"";openCats.add(cur)}selId=rec.id;render();
 };
 async function openQuotePdf(rec){if(!rec)return;
   let w=null;try{w=window.open("","_blank")}catch(e){}
